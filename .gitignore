@@ -1,0 +1,60 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# macOS y Windows
+.DS_Store
+__MACOSX/
+Thumbs.db
+
+# Editores
+.vscode/
+.idea/
+
+# Credenciales y secretos
+.env
+.env.*
+!.env.example
+kaggle.json
+Credenciales/
+.streamlit/secrets.toml
+
+# Datos originales
+Ingesta_de_Datos/Datasets_raw/*
+
+# Bases de datos generadas
+*.db
+*.db-wal
+*.db-shm
+*.duckdb
+*.wal
+*.sqlite
+*.sqlite3
+
+# Datos procesados
+*.parquet
+
+# Archivos temporales
+*.tmp
+*.log
+*.zip
+
+# Pruebas y herramientas de calidad
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Archivos auxiliares de LaTeX
+*.aux
+*.out
+*.toc
+*.synctex.gz
+
+# Conservar estructura de carpetas
+!.gitkeep
