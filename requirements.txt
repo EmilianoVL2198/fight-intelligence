@@ -1,0 +1,10 @@
+pandas==3.1.1
+numpy==2.5.5
+pyarrow==26.0.1
+duckdb==2.0.1
+streamlit==1.67.0
+plotly==7.2.0
+kaggle==2.2.5
+ipykernel==7.4.0
+pytest==9.2.0
+ruff==0.17.6

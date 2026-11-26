@@ -1,0 +1,162 @@
+
+# Fight Intelligence
+### Combat Sports Analytics
+
+![Status](https://img.shields.io/badge/Status-In%20Development-orange)
+![Python](https://img.shields.io/badge/Python-3.12-blue)
+![DuckDB](https://img.shields.io/badge/DuckDB-Analytics-yellow)
+![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-red)
+![License](https://img.shields.io/badge/License-MIT-green)
+
+## Descripción
+
+Fight Intelligence es un proyecto de Ingeniería de Datos
+orientado al análisis del rendimiento técnico y competitivo
+de peleadores de artes marciales mixtas (MMA).
+
+El proyecto busca transformar datos históricos de combates
+en información estructurada, confiable y accesible mediante
+un pipeline reproducible y un tablero analítico interactivo.
+
+## Pregunta de negocio
+
+¿Qué patrones de rendimiento técnico están asociados con
+la victoria en los combates de MMA y cómo pueden utilizarse
+para comparar los perfiles competitivos de los peleadores?
+
+## Objetivos
+
+- Implementar un pipeline de Ingeniería de Datos.
+- Garantizar la calidad y trazabilidad de la información.
+- Construir un modelo dimensional para consultas analíticas.
+- Identificar patrones históricos de rendimiento deportivo.
+- Desarrollar un comparador interactivo de peleadores.
+- Aplicar buenas prácticas de desarrollo colaborativo.
+
+## Arquitectura propuesta
+
+```mermaid
+flowchart LR
+    A[CSV / Kaggle] --> B[RAW / SQLite]
+    B --> C[EXTRACTED]
+    C --> D[TRANSFORMED / Parquet]
+    D --> E[SERVING / DuckDB]
+    E --> F[Streamlit]
+```
+
+## Fuentes de datos
+
+**UFC Datasets 1994–2026**
+
+Fuente: [Kaggle](https://www.kaggle.com/datasets/neelagiriaditya/ufc-datasets-1994-2025)
+
+Licencia declarada: CC0 - Public Domain.
+
+| Dataset | Registros | Columnas |
+|---|---:|---:|
+| master.csv | 11,441 | 93 |
+| fighter.csv | 4,581 | 16 |
+
+Los archivos originales no se incluyen en el repositorio.
+Se documentará su procedimiento de adquisición.
+
+## Stack tecnológico
+
+| Tecnología | Propósito |
+|---|---|
+| Python | Desarrollo del pipeline |
+| Pandas | Procesamiento de datos |
+| SQLite | Persistencia inicial |
+| Apache Parquet | Almacenamiento columnar |
+| DuckDB | Data Warehouse analítico |
+| Streamlit | Aplicación interactiva |
+| Plotly | Visualización |
+| Pytest | Pruebas automatizadas |
+| Ruff | Calidad del código |
+| Git y GitHub | Control de versiones |
+
+## Estructura del proyecto
+
+```text
+fight-intelligence/
+├── Codes/
+├── Utilidades/
+├── Ingesta_de_Datos/
+├── Extraccion_de_Datos/
+├── Transformacion_de_Datos/
+├── Modelado_de_Datos/
+├── streamlit/
+├── tests/
+├── docs/
+├── requirements.txt
+├── requirements-lock.txt
+├── .gitignore
+└── README.md
+```
+
+## Instalación
+
+Clonar el repositorio:
+
+```bash
+git clone https://github.com/EmilianoVL2198/fight-intelligence.git
+cd fight-intelligence
+```
+
+Crear un entorno virtual:
+
+```bash
+python3 -m venv .venv
+```
+
+Activar en macOS o Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+Activar en Windows PowerShell:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+Instalar dependencias:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+## Roadmap
+
+- [x] Definición del problema de negocio.
+- [x] Selección y auditoría de datasets.
+- [ ] Configuración del entorno colaborativo.
+- [ ] Ingesta de datos.
+- [ ] Extracción y control de cambios.
+- [ ] Transformación y validación.
+- [ ] Modelado dimensional.
+- [ ] Desarrollo del tablero analítico.
+- [ ] Pruebas y documentación.
+- [ ] Publicación de la versión 1.0.0.
+
+## Autores
+
+- Emiliano Villalobos Luevano
+- Jhonatan Enrique Diaz Campos
+
+Licenciatura en Inteligencia Artificial y Ciencia de los Datos.
+
+Proyecto académico de Ingeniería de Datos, 2026.
+
+## Alcance
+
+El proyecto tiene fines académicos y analíticos.
+No pretende predecir resultados deportivos ni establecer
+relaciones causales entre las estadísticas y las victorias.
+
+## Licencia
+
+El código del proyecto se distribuirá bajo la licencia MIT,
+una vez confirmada por ambos autores.
+Los datos conservan las condiciones de su fuente original.
