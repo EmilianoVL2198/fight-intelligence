@@ -24,9 +24,6 @@ kaggle.json
 Credenciales/
 .streamlit/secrets.toml
 
-# Datos originales
-Ingesta_de_Datos/Datasets_raw/*
-
 # Bases de datos generadas
 *.db
 *.db-wal
