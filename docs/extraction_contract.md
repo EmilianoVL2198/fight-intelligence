@@ -1,9 +1,9 @@
 # Extraction Contract — Fight Intelligence
 
-**Versión:** 1.0  
-**Fecha:** Noviembre de 2026  
-**Capa:** EXTRACTED  
-**Estado:** Implementado, pendiente de validación conjunta con el motor CDC.
+**Versión:** 1.1\
+**Fecha:** Noviembre de 2026\
+**Capa:** EXTRACTED\
+**Estado:** Validado técnicamente en integration/extracted; pendiente de aprobación conjunta.
 
 ## 1. Propósito
 
@@ -247,23 +247,22 @@ Las variables `EXECUTE_EXTRACTION` y `EXECUTE_IDEMPOTENCY_TEST` permiten control
 
 ## 12. Estado de validación
 
-Al momento de redactar este contrato, se cuenta con las siguientes evidencias:
-
 | Validación | Resultado |
 |---|---|
-| Pruebas automatizadas acumuladas | 126 aprobadas |
+| Suite conjunta | 226 aprobadas |
 | Pruebas propias de extracción | 55 aprobadas |
-| Ruff en los módulos de extracción | Sin observaciones |
-| Primera extracción simulada | 16,022 registros |
-| Rollback global de primera carga | Aprobado |
-| Protección contra rutas de origen y destino iguales | Aprobada |
-| Notebook de extracción | Implementado |
-| Integración con motor CDC definitivo | Pendiente |
-| Idempotencia con motor real | Pendiente |
-| Rollback sobre snapshots previamente existentes | Pendiente |
-| Comparación de huellas entre equipos | Pendiente |
+| Ruff en extraction.py, cdc.py y sus dos archivos de pruebas | Sin observaciones |
+| Primera extracción real | 16,022 INSERT |
+| Idempotencia real | 16,022 UNCHANGED; 0 cambios efectivos |
+| Integración incremental mixta | Aprobada |
+| Rollback sobre snapshots existentes | Aprobado |
+| Protección contra eliminación total | Aprobada |
+| Integridad de hashes persistidos | Aprobada |
+| Huellas entre equipos | FIGHTER coincide; MASTER difiere por CRLF internos, diagnóstico reproducido |
+| Notebook definitivo | Conciliación 10/10; idempotencia aprobada |
+| Aprobación conjunta | Pendiente |
 
-Los resultados simulados no sustituyen las pruebas de integración con el motor CDC definitivo.
+Los resultados, condiciones y limitaciones de los experimentos se detallan en [extracted_integration.md](extracted_integration.md).
 
 ## 13. Limitaciones
 
@@ -276,6 +275,10 @@ La atomicidad de EXTRACTED no implica que las ingestas de ambos datasets en RAW 
 La lectura y el procesamiento de los datasets se realizan en memoria mediante Pandas, por lo que la escalabilidad hacia volúmenes considerablemente mayores deberá evaluarse posteriormente.
 
 Las pruebas de idempotencia requieren que no existan modificaciones concurrentes de RAW ni otras ejecuciones de extracción durante la comprobación.
+
+La comprobación de hashes no detecta necesariamente una modificación simultánea del contenido y su hash. El rollback no repara corrupción previa. La validación de esquemas existentes no certifica todas sus restricciones SQL.
+
+Los saltos de línea internos se conservan como parte del contenido original. La política propuesta para su normalización posterior requiere aprobación conjunta.
 
 ## 14. Entrega hacia TRANSFORMED
 
@@ -290,6 +293,7 @@ Las operaciones de limpieza, conversión de tipos, normalización, enriquecimien
 - `docs/data_contract.md`
 - `docs/data_quality.md`
 - `docs/cdc_contract.md`
+- `docs/extracted_integration.md`
 - `Utilidades/extraction.py`
 - `Utilidades/cdc.py`
 - `tests/test_extraction.py`
@@ -300,3 +304,4 @@ Las operaciones de limpieza, conversión de tipos, normalización, enriquecimien
 | Versión | Fecha | Descripción |
 |---|---|---|
 | 1.0 | Noviembre de 2026 | Definición inicial del contrato de extracción, persistencia, validaciones y garantías transaccionales. |
+| 1.1 | Noviembre de 2026 | Actualización documental de resultados de integración y limitaciones; sin cambios de interfaz. |

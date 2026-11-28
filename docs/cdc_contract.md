@@ -1,9 +1,9 @@
 # Fight Intelligence — CDC Interface Contract
 
-**Versión:** 1.1  
-**Fecha de actualización:** 27 de noviembre de 2026  
-**Capa:** EXTRACTED  
-**Estado:** Pendiente de aprobación conjunta  
+**Versión:** 1.1\
+**Fecha de actualización:** 27 de noviembre de 2026\
+**Capa:** EXTRACTED\
+**Estado:** Validación técnica realizada; pendiente de aprobación conjunta\
 **Responsables:** Emiliano Villalobos Luevano y Jhonatan Enrique Diaz Campos.
 
 ## 1. Objetivo
@@ -416,7 +416,7 @@ La normalización temporal de estos saltos produjo hashes de archivo coincidente
 
 Los archivos RAW originales se conservarán sin modificaciones.
 
-Antes de aprobar la integración, se comprobará si los hashes por registro coinciden entre ambos entornos.
+La comparación se realizó: FIGHTER coincide y MASTER presenta diferencias por 406 registros con CRLF internos en `details`. La normalización exclusivamente diagnóstica en memoria reproduce la huella del otro entorno. Véase [extracted_integration.md](extracted_integration.md).
 
 ### 11.1. Huella global del snapshot
 
@@ -524,6 +524,10 @@ La suite de pruebas deberá cubrir, como mínimo:
 - Ruff no presenta observaciones pendientes en los módulos desarrollados.
 - Ambos responsables aprueban la implementación mediante revisión cruzada.
 
+### 12.5. Evidencia de integración
+
+Los resultados se consolidan en [extracted_integration.md](extracted_integration.md). La excepción controlada durante el procesamiento de FIGHTER demuestra rollback global sobre snapshots existentes; no constituye por sí sola una prueba de fallo físico de escritura o de commit. La aprobación conjunta y la política de reproducibilidad permanecen pendientes. Las interfaces de la versión 1.1 no cambian.
+
 ## 13. Control de versiones
 
 Cualquier modificación de las interfaces públicas, la serialización de hashes, los esquemas de salida o las reglas de clasificación deberá acordarse entre ambos responsables.
@@ -539,7 +543,7 @@ Los cambios deberán documentarse y someterse a revisión mediante GitHub antes 
 
 ---
 
-**Proyecto:** Fight Intelligence — Combat Sports Analytics  
-**Capa:** EXTRACTED  
-**Documento:** docs/cdc_contract.md  
+**Proyecto:** Fight Intelligence — Combat Sports Analytics\
+**Capa:** EXTRACTED\
+**Documento:** docs/cdc_contract.md\
 **Versión vigente propuesta:** 1.1

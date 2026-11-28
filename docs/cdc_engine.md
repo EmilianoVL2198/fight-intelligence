@@ -179,6 +179,8 @@ Durante la validación del desarrollo se obtuvieron los siguientes resultados:
 - Ruff: sin errores detectados.
 - Ruff Format: formato validado.
 
+Tras integrar el orquestador, la suite conjunta reportó 226 pruebas aprobadas y Ruff sin observaciones en los cuatro archivos de extracción y CDC evaluados. Los resultados anteriores corresponden a la rama individual del motor.
+
 ## 11. Validación con datasets reales
 
 La validación se realizó utilizando los datasets MASTER y FIGHTER mediante la función `read_raw_csv` de la capa RAW.
@@ -222,7 +224,7 @@ Ambas huellas fueron reproducidas correctamente mediante ejecuciones desde la te
 
 También se comprobó que reorganizar los registros no modifica las huellas globales.
 
-La comparación entre los entornos de ambos desarrolladores queda pendiente de confirmación.
+La comparación entre desarrolladores confirmó la coincidencia de FIGHTER. En MASTER se identificaron 406 registros con CRLF internos en `details`; al normalizarlos exclusivamente en memoria se reprodujo la huella indicada arriba. Las huellas originales no son idénticas. Véase [extracted_integration.md](extracted_integration.md).
 
 ## 13. Simulación integral
 
