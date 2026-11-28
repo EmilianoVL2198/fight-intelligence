@@ -3,7 +3,7 @@
 **Versión:** 1.1\
 **Fecha de actualización:** 27 de noviembre de 2026\
 **Capa:** EXTRACTED\
-**Estado:** Validación técnica realizada; pendiente de aprobación conjunta\
+**Estado:** Validado, aprobado conjuntamente e integrado en develop (e57d01b).\
 **Responsables:** Emiliano Villalobos Luevano y Jhonatan Enrique Diaz Campos.
 
 ## 1. Objetivo
@@ -526,7 +526,7 @@ La suite de pruebas deberá cubrir, como mínimo:
 
 ### 12.5. Evidencia de integración
 
-Los resultados se consolidan en [extracted_integration.md](extracted_integration.md). La excepción controlada durante el procesamiento de FIGHTER demuestra rollback global sobre snapshots existentes; no constituye por sí sola una prueba de fallo físico de escritura o de commit. La aprobación conjunta y la política de reproducibilidad permanecen pendientes. Las interfaces de la versión 1.1 no cambian.
+Los resultados se consolidan en [extracted_integration.md](extracted_integration.md). La excepción controlada durante el procesamiento de FIGHTER demuestra rollback global sobre snapshots existentes; no constituye por sí sola una prueba de fallo físico de escritura o de commit. La integración fue aprobada conjuntamente. RAW y EXTRACTED conservan los valores originales; la normalización posterior corresponde a TRANSFORMED. Las interfaces de la versión 1.1 no cambian.
 
 ## 13. Control de versiones
 

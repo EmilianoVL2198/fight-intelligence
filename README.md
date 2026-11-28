@@ -138,7 +138,7 @@ python -m pytest -q
 python -m ruff check Utilidades/extraction.py Utilidades/cdc.py tests/test_extraction.py tests/test_cdc.py
 ```
 
-La integración reportó 226 pruebas aprobadas, 16,022 registros extraídos y cero cambios efectivos en la segunda ejecución. Consultar [informe de integración](docs/extracted_integration.md), [contrato de extracción](docs/extraction_contract.md) y [contrato CDC](docs/cdc_contract.md). Los resultados corresponden a `integration/extracted`, pendiente de aprobación y merge a `develop`.
+La integración reportó 226 pruebas aprobadas, 16,022 registros extraídos y cero cambios efectivos en la segunda ejecución. Consultar [informe de integración](docs/extracted_integration.md), [contrato de extracción](docs/extraction_contract.md) y [contrato CDC](docs/cdc_contract.md). La integración fue aprobada e incorporada a `develop` mediante el commit `e57d01b`.
 
 ## Roadmap
 
@@ -148,7 +148,7 @@ La integración reportó 226 pruebas aprobadas, 16,022 registros extraídos y ce
 - [x] Ingesta de datos.
 - [x] Auditoría de calidad RAW.
 - [x] Extracción y control de cambios (validación técnica en rama de integración).
-- [ ] Aprobación conjunta e integración de EXTRACTED a develop.
+- [x] Aprobación conjunta e integración de EXTRACTED a develop.
 - [ ] Transformación y validación.
 - [ ] Modelado dimensional.
 - [ ] Desarrollo del tablero analítico.
