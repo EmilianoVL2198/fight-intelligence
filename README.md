@@ -33,7 +33,7 @@ para comparar los perfiles competitivos de los peleadores?
 - Desarrollar un comparador interactivo de peleadores.
 - Aplicar buenas prácticas de desarrollo colaborativo.
 
-## Arquitectura propuesta
+## Arquitectura propuesta y avance
 
 ```mermaid
 flowchart LR
@@ -127,13 +127,28 @@ Instalar dependencias:
 python -m pip install -r requirements.txt
 ```
 
+## Ejecución de RAW y EXTRACTED
+
+Colocar `master.csv` y `fighter.csv` en `Ingesta_de_Datos/Datasets_raw/`. Ejecutar `Codes/INGESTA.ipynb` para generar RAW y revisar `Codes/AUDITORIA_RAW.ipynb`. Utilizar el kernel del entorno virtual del proyecto.
+
+En `Codes/EXTRACCION.ipynb`, activar `EXECUTE_EXTRACTION` únicamente cuando se desee escribir en EXTRACTED. Activar `EXECUTE_IDEMPOTENCY_TEST` para comprobar una segunda ejecución sin modificaciones de RAW. Mantener ambos controles en `False` cuando no se requieran escrituras. Cada extracción exitosa agrega metadatos incluso sin cambios efectivos.
+
+```bash
+python -m pytest -q
+python -m ruff check Utilidades/extraction.py Utilidades/cdc.py tests/test_extraction.py tests/test_cdc.py
+```
+
+La integración reportó 226 pruebas aprobadas, 16,022 registros extraídos y cero cambios efectivos en la segunda ejecución. Consultar [informe de integración](docs/extracted_integration.md), [contrato de extracción](docs/extraction_contract.md) y [contrato CDC](docs/cdc_contract.md). Los resultados corresponden a `integration/extracted`, pendiente de aprobación y merge a `develop`.
+
 ## Roadmap
 
 - [x] Definición del problema de negocio.
 - [x] Selección y auditoría de datasets.
-- [ ] Configuración del entorno colaborativo.
-- [ ] Ingesta de datos.
-- [ ] Extracción y control de cambios.
+- [x] Configuración del entorno colaborativo.
+- [x] Ingesta de datos.
+- [x] Auditoría de calidad RAW.
+- [x] Extracción y control de cambios (validación técnica en rama de integración).
+- [ ] Aprobación conjunta e integración de EXTRACTED a develop.
 - [ ] Transformación y validación.
 - [ ] Modelado dimensional.
 - [ ] Desarrollo del tablero analítico.

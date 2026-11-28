@@ -55,3 +55,7 @@ htmlcov/
 
 # Conservar estructura de carpetas
 !.gitkeep
+
+# Datasets originales
+/Ingesta_de_Datos/Datasets_raw/*
+!/Ingesta_de_Datos/Datasets_raw/.gitkeep
