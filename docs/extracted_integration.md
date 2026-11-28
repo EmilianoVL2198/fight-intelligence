@@ -1,7 +1,7 @@
 # Fight Intelligence — EXTRACTED Integration Report
 
 **Fecha:** Noviembre de 2026
-**Estado:** Validación técnica completada; revisión conjunta pendiente.
+**Estado:** Validación técnica y revisión conjunta completadas; integrado en develop (e57d01b).
 **Rama:** `integration/extracted`
 
 ## 1. Alcance y trazabilidad
@@ -99,7 +99,7 @@ Las huellas globales se calculan conforme al procedimiento del contrato CDC: par
 
 Se detectaron 406 CRLF internos en 406 registros de `details` (3.55 % de MASTER). La sustitución experimental de CRLF por LF en memoria reprodujo exactamente la huella de Jhonatan. RAW no se modificó. La igualdad de huellas originales de MASTER no se alcanzó; la discrepancia está explicada.
 
-**Política propuesta, pendiente de aprobación:** conservar los valores originales en RAW y EXTRACTED; usar una misma versión física de las fuentes para reproducibilidad estricta; documentar hashes físicos y globales; realizar cualquier normalización analítica explícitamente en TRANSFORMED. Cambiar de versión CRLF a LF podría generar 406 UPDATE aun sin cambios semánticos. No modificar la serialización CDC.
+**Política acordada:** conservar los valores originales en RAW y EXTRACTED; usar una misma versión física de las fuentes para reproducibilidad estricta; documentar hashes físicos y globales; realizar cualquier normalización analítica explícitamente en TRANSFORMED. Cambiar de versión CRLF a LF podría generar 406 UPDATE aun sin cambios semánticos. No modificar la serialización CDC.
 
 ## 5. Ejecución definitiva
 
@@ -145,7 +145,7 @@ El segundo recorrido definitivo fue 33.53 % más lento. El resultado es compatib
 - [x] Ejecución definitiva del notebook.
 - [ ] Confirmar controles del notebook deshabilitados y evidencias conservadas.
 - [ ] Revisar criterio de fallo de persistencia y política CRLF/LF.
-- [ ] Aprobación de ambos responsables.
+- [x] Aprobación de ambos responsables.
 - [ ] Merge a `develop` mediante revisión en GitHub.
 
 Documentos relacionados: [Extraction Contract](extraction_contract.md), [CDC Interface Contract](cdc_contract.md), [CDC Engine](cdc_engine.md).

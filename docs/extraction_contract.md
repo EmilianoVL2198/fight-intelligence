@@ -3,7 +3,7 @@
 **Versión:** 1.1\
 **Fecha:** Noviembre de 2026\
 **Capa:** EXTRACTED\
-**Estado:** Validado técnicamente en integration/extracted; pendiente de aprobación conjunta.
+**Estado:** Validado, aprobado conjuntamente e integrado en develop (e57d01b).
 
 ## 1. Propósito
 
@@ -260,7 +260,7 @@ Las variables `EXECUTE_EXTRACTION` y `EXECUTE_IDEMPOTENCY_TEST` permiten control
 | Integridad de hashes persistidos | Aprobada |
 | Huellas entre equipos | FIGHTER coincide; MASTER difiere por CRLF internos, diagnóstico reproducido |
 | Notebook definitivo | Conciliación 10/10; idempotencia aprobada |
-| Aprobación conjunta | Pendiente |
+| Aprobación conjunta | Aprobada |
 
 Los resultados, condiciones y limitaciones de los experimentos se detallan en [extracted_integration.md](extracted_integration.md).
 
@@ -278,7 +278,7 @@ Las pruebas de idempotencia requieren que no existan modificaciones concurrentes
 
 La comprobación de hashes no detecta necesariamente una modificación simultánea del contenido y su hash. El rollback no repara corrupción previa. La validación de esquemas existentes no certifica todas sus restricciones SQL.
 
-Los saltos de línea internos se conservan como parte del contenido original. La política propuesta para su normalización posterior requiere aprobación conjunta.
+Los saltos de línea internos se conservan como parte del contenido original. La normalización posterior se realizará explícitamente en TRANSFORMED conforme a su contrato técnico.
 
 ## 14. Entrega hacia TRANSFORMED
 
