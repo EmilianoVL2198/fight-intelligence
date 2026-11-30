@@ -25,9 +25,18 @@ if mode == "DEMO":
 else:
     st.info("SERVING — real data source, read-only.")
     provider = DuckDBProvider(SERVING_DB)
-if page == "Overview":
+if page in ("Overview", "Fighter Explorer", "Fighter Comparison"):
     try:
-        render(provider)
+        if page == "Fighter Explorer":
+            from views.fighter_explorer import render as render_explorer
+
+            render_explorer(provider)
+        elif page == "Fighter Comparison":
+            from views.fighter_comparison import render as render_comparison
+
+            render_comparison(provider)
+        else:
+            render(provider)
     except (OSError, RuntimeError, ValueError, TimeoutExpired) as exc:
         st.error(f"{mode} data unavailable: {exc}")
 else:
