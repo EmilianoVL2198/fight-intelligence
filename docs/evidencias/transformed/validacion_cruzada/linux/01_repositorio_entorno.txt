@@ -1,0 +1,41 @@
+=== VALIDACION CRUZADA TRANSFORMED ===
+=== FECHA ===
+2026-11-29T22:14:28-06:00
+=== SISTEMA OPERATIVO ===
+NAME="Linux Mint"
+VERSION="22.3 (Zena)"
+ID=linuxmint
+ID_LIKE="ubuntu debian"
+PRETTY_NAME="Linux Mint 22.3"
+VERSION_ID="22.3"
+HOME_URL="https://www.linuxmint.com/"
+SUPPORT_URL="https://forums.linuxmint.com/"
+BUG_REPORT_URL="http://linuxmint-troubleshooting-guide.readthedocs.io/en/latest/"
+PRIVACY_POLICY_URL="https://www.linuxmint.com/"
+VERSION_CODENAME=zena
+UBUNTU_CODENAME=noble
+=== ARQUITECTURA ===
+x86_64
+=== REPOSITORIO ===
+/home/jhond/Escritorio/ProyectoFinal/fight-intelligence
+=== RAMA ===
+integration/transformed
+=== COMMIT EXACTO ===
+477160fe490cc708522a06270a91e31228c9f475
+=== ULTIMO COMMIT ===
+477160f docs: consolidate transformed integration evidence and final notebook
+=== ESTADO DEL REPOSITORIO ===
+En la rama integration/transformed
+Tu rama está actualizada con 'origin/integration/transformed'.
+
+nada para hacer commit, el árbol de trabajo está limpio
+=== ENTORNO PYTHON ===
+Python: 3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]
+Interprete: /home/jhond/Escritorio/ProyectoFinal/fight-intelligence/.venv/bin/python
+Pandas: 3.1.1
+PyArrow: 26.0.1
+SQLite: 3.45.1
+=== PYTEST ===
+pytest 9.2.0
+=== RUFF ===
+ruff 0.17.6

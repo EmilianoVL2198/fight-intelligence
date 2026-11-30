@@ -1,0 +1,16 @@
+=== PRIMERA TRANSFORMACION ===
+=== SEGUNDA TRANSFORMACION ===
+
+=== MASTER ===
+Dimensiones: (11441, 107)
+SHA-256 logico: 6c7b9511e14187b80416f202a86e453e954d0823c16a21668cff3ccc1b44f325
+Reproducibilidad local: PASS
+
+=== FIGHTER ===
+Dimensiones: (4581, 21)
+SHA-256 logico: f33c31ca96d50150e634d6924f63ee5c1ab4c765bed633fde5c4b7d3b21da77f
+Reproducibilidad local: PASS
+
+EXTRACTED intacto: PASS
+Evidencia guardada: /home/jhond/Escritorio/Fight_Intelligence_Validacion_TRANSFORMED/07_huellas_logicas.json
+VALIDACION LOGICA LOCAL: APROBADA

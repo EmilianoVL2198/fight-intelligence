@@ -59,3 +59,4 @@ htmlcov/
 # Datasets originales
 /Ingesta_de_Datos/Datasets_raw/*
 !/Ingesta_de_Datos/Datasets_raw/.gitkeep
+/Transformacion_de_Datos/Processed/transformation_manifest.json

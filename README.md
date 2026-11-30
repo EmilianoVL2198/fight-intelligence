@@ -140,6 +140,14 @@ python -m ruff check Utilidades/extraction.py Utilidades/cdc.py tests/test_extra
 
 La integración reportó 226 pruebas aprobadas, 16,022 registros extraídos y cero cambios efectivos en la segunda ejecución. Consultar [informe de integración](docs/extracted_integration.md), [contrato de extracción](docs/extraction_contract.md) y [contrato CDC](docs/cdc_contract.md). La integración fue aprobada e incorporada a `develop` mediante el commit `e57d01b`.
 
+## Ejecución de TRANSFORMED
+
+Con EXTRACTED disponible, ejecutar `Codes/TRANSFORMACION.ipynb` con el kernel del entorno virtual. Activar `EXECUTE_FULL=True` y mantener `PUBLISH_PRODUCTION=False` para validar en un directorio temporal. Activar la publicación únicamente cuando se requiera generar los archivos de producción. Mantener ambos controles en `False` cuando no se requiera ejecutar el pipeline.
+
+La integración del contrato v1.0 fue validada sobre `477160f` en macOS y Linux Mint: 358 pruebas aprobadas en cada equipo, MASTER de 11,441 × 107 y FIGHTER de 4,581 × 21, cero duraciones no resueltas y EXTRACTED intacto. Las huellas lógicas coinciden entre plataformas, excluyendo `row_hash` por diferencias de linaje; esto no implica igualdad binaria de Parquet.
+
+Consultar el [contrato TRANSFORMED](docs/transformation_contract.md) y el [informe de integración](docs/transformed_integration.md). Ambos integrantes aprobaron el cierre; la fusión a `develop` está pendiente.
+
 ## Roadmap
 
 - [x] Definición del problema de negocio.
@@ -149,7 +157,9 @@ La integración reportó 226 pruebas aprobadas, 16,022 registros extraídos y ce
 - [x] Auditoría de calidad RAW.
 - [x] Extracción y control de cambios (validación técnica en rama de integración).
 - [x] Aprobación conjunta e integración de EXTRACTED a develop.
-- [ ] Transformación y validación.
+- [x] Transformación y validación.
+- [x] Aprobación conjunta de TRANSFORMED.
+- [ ] Integración de TRANSFORMED a develop.
 - [ ] Modelado dimensional.
 - [ ] Desarrollo del tablero analítico.
 - [ ] Pruebas y documentación.

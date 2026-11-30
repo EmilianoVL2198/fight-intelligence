@@ -1,0 +1,96 @@
+=== EJECUCION INTEGRAL TRANSFORMED ===
+Python: /home/jhond/Escritorio/ProyectoFinal/fight-intelligence/.venv/bin/python
+Repositorio: /home/jhond/Escritorio/ProyectoFinal/fight-intelligence
+EXTRACTED inicial: 55886fb3ff9584716160bf3d010f63f8d184d14698dd596260e4d4249a8d3e24
+EXECUTE_FULL = True
+PUBLISH_PRODUCTION = False
+Celdas totales: 8
+[InstallIPythonKernelSpecApp] WARNING | Installing to /tmp/tmpzyjpd5pt/share/jupyter/kernels, which is not in ['/home/jhond/Escritorio/ProyectoFinal/fight-intelligence/.venv/share/jupyter/kernels', '/home/jhond/.local/share/jupyter/kernels', '/usr/local/share/jupyter/kernels', '/usr/share/jupyter/kernels', '/home/jhond/.ipython/kernels']. The kernelspec may not be found.
+Installed kernelspec fight-validation in /tmp/tmpzyjpd5pt/share/jupyter/kernels/fight-validation
+
+Ejecutando notebook...
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+Notebook guardado: /home/jhond/Escritorio/Fight_Intelligence_Validacion_TRANSFORMED/04_TRANSFORMACION_ejecutado.ipynb
+
+=== RESULTADOS DE LAS CELDAS ===
+
+--- Celda 1 ---
+
+--- Celda 2 ---
+master (11441, 94) 1
+fighter (4581, 17) 2
+
+
+--- Celda 3 ---
+(4581, 21)
+fighter_id                       string
+fighter_name                     string
+fighter_nick_name                string
+height                           string
+weight_lbs                      Float64
+reach_inches                    Float64
+stance                           string
+dob                      datetime64[ns]
+slpm                            Float64
+str_acc                         Float64
+sapm                            Float64
+str_def                         Float64
+td_avg                          Float64
+td_acc                          Float64
+td_def                          Float64
+sub_avg                         Float64
+row_hash                         string
+height_cm                       Float64
+weight_kg                       Float64
+reach_cm                        Float64
+all_career_stats_zero           boolean
+dtype: object
+Career stats zero: 754
+
+
+--- Celda 4 ---
+FIGHTER roundtrip: PASS
+
+
+--- Celda 5 ---
+{'contract_version': '1.0',
+ 'created_at': '2026-11-30T04:29:01.601466+00:00',
+ 'datasets': {'master': {'rows': 11441,
+   'columns': 107,
+   'sha256': '7dccf99fcd591054a202241bc2f3769673e82e2064d4cbcfab5fd986b8c181a3',
+   'extraction_id': 1,
+   'source_sha256': '2fbfe9a0590d856c5598dcc88677789b217efe0e451c39b6f6e8eb57f6117d46',
+   'quality': {'duration_unresolved': 0,
+    'all_fight_stats_zero': 332,
+    'fight_stats_available': 11109,
+    'r_all_career_stats_zero': 264,
+    'b_all_career_stats_zero': 427}},
+  'fighter': {'rows': 4581,
+   'columns': 21,
+   'sha256': '6741d2ea09f83e9507caf2d0b31a52535588f3b36fcf1123d8b2d13dc201ce00',
+   'extraction_id': 2,
+   'source_sha256': 'f07996c627bea1c53d66dc640302b2622c45373af652436f951fbda9493670ee',
+   'quality': {'all_career_stats_zero': 754}}}}
+
+--- Celda 6 ---
+EXTRACTED unchanged: PASS
+
+
+--- Celda 7 ---
+Manifest exportado: /home/jhond/Escritorio/Fight_Intelligence_Validacion_TRANSFORMED/05_transformation_manifest.json
+EJECUCION COMPLETA: PASS
+
+
+=== PRESERVACION DE ARCHIVOS ===
+base_datos.db intacto: PASS
+extracted.db intacto: PASS
+master.csv intacto: PASS
+fighter.csv intacto: PASS
+TRANSFORMACION.ipynb intacto: PASS
+PROCESSED sin modificaciones: PASS
+EXTRACTED final: 55886fb3ff9584716160bf3d010f63f8d184d14698dd596260e4d4249a8d3e24
+Manifest disponible: PASS
+Tiempo total: 45.43 segundos
+
+VALIDACION INTEGRAL DEL NOTEBOOK: APROBADA
+[IPKernelApp] WARNING | Parent appears to have exited, shutting down.
