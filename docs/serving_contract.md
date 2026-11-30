@@ -1,6 +1,6 @@
 # Fight Intelligence — Contrato técnico SERVING
 
-**Versión:** 1.0 · **Estado:** diseño aprobado por un responsable; revisión técnica conjunta pendiente.
+**Versión:** 1.1 · **Estado:** revisión de reglas aprobada por ambos integrantes; validación de implementación pendiente.
 
 ## 1. Alcance
 
@@ -8,7 +8,7 @@ TRANSFORMED Parquet → DuckDB persistente → Streamlit de solo lectura. Recons
 
 ## 2. Entradas y conciliación
 
-Leer `Transformacion_de_Datos/Processed/{master,fighter}.parquet` y `transformation_manifest.json`. Verificar versión 1.0, SHA-256 físico, dimensiones, nombres y tipos según MASTER_OUTPUT y FIGHTER_OUTPUT de transformation.py, claves únicas no nulas, indicadores del manifiesto, referencias, consistencia de eventos y ganador. Rechazar entradas inválidas. Capturar bytes del manifiesto y verificar nuevamente las huellas antes de publicar; no ejecutar concurrentemente con TRANSFORMED. Los hashes de filas son procedencia EXTRACTED, no hashes del contenido transformado. No recalcularlos. Los valores nulos se conservan.
+Leer `Transformacion_de_Datos/Processed/{master,fighter}.parquet` y `transformation_manifest.json`. Verificar versión TRANSFORMED 1.0, SHA-256 físico, dimensiones, nombres y tipos según MASTER_OUTPUT y FIGHTER_OUTPUT de transformation.py, claves únicas no nulas, indicadores del manifiesto, referencias, consistencia de eventos y ganador. Rechazar entradas inválidas. Capturar bytes del manifiesto y verificar nuevamente las huellas antes de publicar; no ejecutar concurrentemente con TRANSFORMED. Los hashes de filas son procedencia EXTRACTED, no hashes del contenido transformado. No recalcularlos. Los valores nulos se conservan.
 
 | Objeto | Filas de referencia |
 |---|---:|
@@ -54,7 +54,7 @@ Filtros arbitrarios de fecha/división en Streamlit deben operar sobre granulari
 
 Nombres de salida de ambas vistas resumen: `fights`, `wins`, `losses`, `draws`, `no_contests`, `stats_fights`, `timed_stats_fights`, `win_pct`, `sig_str_accuracy_pct`, `sig_str_defense_pct`, `slpm`, `sapm`, `td_accuracy_pct`, `td_defense_pct`, `td_per_15`, `sub_attempts_per_15`, `control_pct`, `finish_win_pct`. Conteos BIGINT, tasas DOUBLE nullable. No redondear en SQL.
 
-Todos los resultados cuentan, incluso sin estadísticas. win_pct = 100*wins/(wins+losses+draws). finish_win_pct = 100*victorias con method IN ('KO/TKO','TKO - Doctor''s Stoppage','Submission')/wins; incluir detención médica como TKO es una decisión técnica propuesta para revisión conjunta. No incluir DQ ni Other. stats_fights cuenta fight_stats_available TRUE. timed_stats_fights además exige duration_unresolved FALSE y fight_duration_seconds > 0.
+Todos los resultados cuentan, incluso sin estadísticas. win_pct = 100*wins/(wins+losses+draws). finish_win_pct = 100*victorias con method IN ('KO/TKO','TKO - Doctor''s Stoppage','Submission')/wins; incluir detención médica como TKO es una decisión aprobada conjuntamente. No incluir DQ ni Other. stats_fights cuenta fight_stats_available TRUE. timed_stats_fights además exige duration_unresolved FALSE y fight_duration_seconds > 0.
 
 En las fórmulas siguientes S(x) es SUM(x) sobre stats_fights; T(x) es SUM(x) sobre timed_stats_fights. Usar NULLIF(denominador,0), no COALESCE de tasas a cero. Numerador y denominador usan idéntico filtro. Sin observaciones elegibles, devolver NULL.
 
@@ -82,4 +82,8 @@ Snapshot actual: 11238 wins, 11238 losses, 170 draw, 236 no_contest en participa
 
 ## 9. Coordinación
 
-Publicar contrato y DDL en base compartida tras cierre de TRANSFORMED. Ramas feature/serving y feature/serving-analytics desde el mismo commit. Integrar en integration/serving, no fusionar ramas individuales a develop antes de pruebas conjuntas. Dashboard MVP: Overview, Fighter Explorer, Fighter Comparison, Rankings, Events & Divisions, Data Quality. Sin predicciones. Las interfaces y decisiones nuevas de este documento requieren revisión conjunta antes de programar.
+TRANSFORMED integrado mediante PR #14 (5dc48f1); SERVING v1.0 integrado mediante PR #15 (f2cd25e). Publicar esta revisión en base compartida antes de integrar implementaciones. Ramas feature/serving y feature/serving-analytics desde el mismo commit. Integrar en integration/serving, no fusionar ramas individuales a develop antes de pruebas conjuntas. Dashboard MVP: Overview, Fighter Explorer, Fighter Comparison, Rankings, Events & Divisions, Data Quality. Sin predicciones. Las interfaces y decisiones nuevas de este documento requieren revisión conjunta antes de programar.
+
+## 10. Revisión v1.1 — nulabilidad y disponibilidad
+
+Conservar nulos en acumulados, tiempos, rounds, método, título y nombres descriptivos. Las claves, fecha de evento, categoría original, resultado, linaje e indicadores obligatorios siguen siendo requisitos de SERVING; rechazar entradas que no permitan construir sus dimensiones o relaciones. No imputar. Los 44 acumulados deben ser no negativos cuando estén presentes; comparar landed/attempted y derribos cuando ambos estén presentes. all_fight_stats_zero exige los 44 presentes e iguales a cero. fight_stats_available exige rounds_fought positivo, los 44 presentes y no todos cero. El CHECK de fact_fight solo impone condiciones necesarias; el validador Python comprueba la regla completa antes de cargar y la conciliación verifica los valores persistidos. Un tiempo no interpretable conserva NULL y duración no resuelta. Los conteos de títulos cuentan únicamente TRUE; método NULL no cuenta como finalización. Las vistas conservan nombres y granularidad; los filtros de elegibilidad no cambian. Metadatos SERVING 1.1; manifiesto TRANSFORMED 1.0.
