@@ -31,6 +31,7 @@ if page in (
     "Fighter Comparison",
     "Rankings",
     "Events & Divisions",
+    "Data Quality",
 ):
     try:
         if page == "Fighter Explorer":
@@ -49,6 +50,10 @@ if page in (
             from views.events_divisions import render as render_events
 
             render_events(provider)
+        elif page == "Data Quality":
+            from views.data_quality import render as render_quality
+
+            render_quality(provider)
         else:
             render(provider)
     except (OSError, RuntimeError, ValueError, TimeoutExpired) as exc:
