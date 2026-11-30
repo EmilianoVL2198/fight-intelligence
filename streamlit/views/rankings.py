@@ -2,6 +2,7 @@
 
 import plotly.graph_objects as go
 from components.fighter_metrics import fighter_labels
+from components.presentation import display_table, polish_chart
 from components.ranking_metrics import RANK_METRICS, rank_fighters
 
 import streamlit as st
@@ -59,10 +60,10 @@ def render(provider):
         plot_bgcolor="#161D27",
         height=max(300, 28 * len(names) + 100),
     )
-    st.plotly_chart(fig, use_container_width=True)
+    polish_chart(fig, use_container_width=True)
     table = ranked[
         ["fighter_id", "fights", "stats_fights", "timed_stats_fights", metric]
     ].copy()
     table.insert(0, "Fighter", names)
     table.insert(0, "Position", range(1, len(table) + 1))
-    st.dataframe(table.rename(columns={metric: RANK_METRICS[metric]}), hide_index=True)
+    display_table(table.rename(columns={metric: RANK_METRICS[metric]}), hide_index=True)

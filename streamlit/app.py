@@ -18,6 +18,9 @@ from views.overview import render
 from Utilidades.config import SERVING_DB
 
 st.set_page_config(page_title="Fight Intelligence", page_icon="🥊", layout="wide")
+from components.presentation import apply_style
+
+apply_style()
 mode, page = navigation()
 if mode == "DEMO":
     st.warning("DEMO — synthetic data, not academic results.")

@@ -2,6 +2,7 @@
 
 import pandas as pd
 from components.charts import BLUE, GRAY, GREEN, donut_chart
+from components.presentation import display_table, polish_chart
 from components.quality_metrics import (
     classification_counts,
     consistency_checks,
@@ -22,7 +23,7 @@ def _coverage(title, part, total, labels, color):
         st.warning("Inconsistent coverage counts.")
         return
     counts = pd.Series([part, total - part], index=labels)
-    st.plotly_chart(
+    polish_chart(
         donut_chart(counts, {labels[0]: color, labels[1]: GRAY}, f"{rate:.1f}%"),
         use_container_width=True,
         key=title,
@@ -76,7 +77,7 @@ def render(provider):
     if counts.empty or counts.sum() == 0:
         st.info("No classification records available.")
     else:
-        st.plotly_chart(
+        polish_chart(
             donut_chart(
                 counts,
                 {"exact": GREEN, "mapped": BLUE, "unresolved": "#F59E0B"},
@@ -85,11 +86,11 @@ def render(provider):
             use_container_width=True,
             key="classification",
         )
-        st.dataframe(counts.rename("Fights").reset_index(), hide_index=True)
+        display_table(counts.rename("Fights").reset_index(), hide_index=True)
     st.caption("Classification counts are weighted by fights, not by number of labels.")
     st.subheader("Quality checks")
     checks = consistency_checks(row, fights, weights)
-    st.dataframe(
+    display_table(
         pd.DataFrame(
             {
                 "Check": list(checks),
@@ -120,7 +121,7 @@ def render(provider):
             "duration_unresolved",
             "all_fight_stats_zero",
         ]
-        st.dataframe(selected[columns], hide_index=True)
+        display_table(selected[columns], hide_index=True)
     st.caption(
         "Missing statistics are not equivalent to zero-valued statistics. Career-zero and non-participation counts are catalog-level indicators."
     )

@@ -9,6 +9,7 @@ from components.fighter_metrics import (
     head_to_head,
     select_summary,
 )
+from components.presentation import display_table, polish_chart
 
 import streamlit as st
 
@@ -55,7 +56,7 @@ def render(provider):
                 f"Fights: {row['fights']} | NC: {row['no_contests']} | With stats: {row['stats_fights']} | Timed: {row['timed_stats_fights']}"
             )
     st.caption("Descriptive comparison only. N/A means unavailable, not zero.")
-    st.dataframe(
+    display_table(
         pd.DataFrame(
             {
                 "Metric": list(METRICS.values()),
@@ -81,7 +82,7 @@ def render(provider):
     fig.update_layout(
         barmode="group", template="plotly_dark", xaxis_title="Percent", height=400
     )
-    st.plotly_chart(fig, key="fighter_comparison_chart")
+    polish_chart(fig, key="fighter_comparison_chart")
     st.subheader("Head-to-head history")
     fights = head_to_head(provider.read("vw_fight_overview"), first, second)
     if scope is not None:
@@ -89,7 +90,7 @@ def render(provider):
     if fights.empty:
         st.info("No direct encounters in this scope.")
     else:
-        st.dataframe(
+        display_table(
             fights[
                 [
                     "event_date",

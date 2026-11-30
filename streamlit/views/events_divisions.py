@@ -3,6 +3,7 @@
 import pandas as pd
 from components.charts import BLUE, count_chart
 from components.event_filters import event_fights, filter_events
+from components.presentation import display_table, polish_chart
 
 import streamlit as st
 
@@ -23,7 +24,7 @@ def _details(frame):
     ]
     table = frame[columns].copy()
     table["event_date"] = pd.to_datetime(table["event_date"]).dt.strftime("%Y-%m-%d")
-    st.dataframe(table, hide_index=True)
+    display_table(table, hide_index=True)
 
 
 def render(provider):
@@ -56,7 +57,7 @@ def render(provider):
                 filtered = filter_events(events, *selected).sort_values(
                     "event_date", ascending=False
                 )
-                st.dataframe(filtered, hide_index=True)
+                display_table(filtered, hide_index=True)
                 if filtered.empty:
                     st.info("No events match the selected dates.")
                 else:
@@ -90,7 +91,7 @@ def render(provider):
                 ordered = filtered.sort_values(
                     ["fights", "weight_class"], ascending=[False, True]
                 )
-                st.plotly_chart(
+                polish_chart(
                     count_chart(
                         ordered.head(15).set_index("weight_class")["fights"],
                         "Weight class",
@@ -99,7 +100,7 @@ def render(provider):
                     ),
                     use_container_width=True,
                 )
-                st.dataframe(ordered, hide_index=True)
+                display_table(ordered, hide_index=True)
                 chosen = st.selectbox(
                     "Weight class details", ordered["weight_class"].tolist()
                 )

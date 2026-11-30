@@ -7,6 +7,7 @@ from components.fighter_metrics import (
     fighter_labels,
     select_summary,
 )
+from components.presentation import display_table
 
 import streamlit as st
 
@@ -47,7 +48,7 @@ def render(provider):
         f"Fights: {row['fights']} | With stats: {row['stats_fights']} | Timed stats: {row['timed_stats_fights']}"
     )
     st.subheader("Technical performance")
-    st.dataframe(
+    display_table(
         pd.DataFrame(
             {
                 "Metric": list(METRICS.values()),
@@ -77,7 +78,7 @@ def render(provider):
     if history.empty:
         st.info("No fights match the history filters.")
     else:
-        st.dataframe(
+        display_table(
             history.sort_values("event_date", ascending=False)[
                 [
                     "event_date",

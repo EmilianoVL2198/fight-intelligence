@@ -4,6 +4,7 @@ import pandas as pd
 from components.charts import BLUE, GRAY, GREEN, RED, count_chart, donut_chart
 from components.filters import filter_fights
 from components.metrics import fight_counts
+from components.presentation import polish_chart
 
 import streamlit as st
 
@@ -14,7 +15,7 @@ def _chart(title, series, figure):
         if series.empty:
             st.info("No observations.")
         else:
-            st.plotly_chart(figure, use_container_width=True)
+            polish_chart(figure, use_container_width=True)
 
 
 def render(provider):
