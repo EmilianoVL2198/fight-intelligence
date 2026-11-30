@@ -24,3 +24,32 @@ def test_height():
 def test_invalid_date():
     with pytest.raises(ValueError):
         common.dates(pd.Series(["2020-02-30"]))
+
+
+@pytest.mark.parametrize("value", ["101", "-0.1", "inf"])
+def test_percentage_bounds(value):
+    with pytest.raises(ValueError):
+        common.numeric(pd.Series([value]), percentage=True)
+
+
+@pytest.mark.parametrize("value", ["0", "-1"])
+def test_positive_measure(value):
+    with pytest.raises(ValueError):
+        common.numeric(pd.Series([value]), positive=True)
+
+
+def test_nullable_numbers():
+    result = common.numeric(pd.Series(["0", "100", " "]), percentage=True)
+    assert result.iloc[:2].tolist() == [0, 100]
+    assert pd.isna(result.iloc[2])
+    assert str(result.dtype) == "Float64"
+
+
+def test_fractional_count():
+    with pytest.raises(ValueError):
+        common.numeric(pd.Series(["1.5"]), integer=True)
+
+
+def test_zero_with_missing():
+    frame = pd.DataFrame({"a": [0, 0, 1], "b": [0, None, 0]})
+    assert common.all_zero(frame, ["a", "b"]).tolist() == [True, False, False]
