@@ -1,0 +1,16 @@
+{
+  "master": {
+    "rows": 11441,
+    "columns": 107,
+    "logical_sha256": "6c7b9511e14187b80416f202a86e453e954d0823c16a21668cff3ccc1b44f325",
+    "local_reproducibility": true,
+    "cross_platform_equivalence": true
+  },
+  "fighter": {
+    "rows": 4581,
+    "columns": 21,
+    "logical_sha256": "f33c31ca96d50150e634d6924f63ee5c1ab4c765bed633fde5c4b7d3b21da77f",
+    "local_reproducibility": true,
+    "cross_platform_equivalence": true
+  }
+}

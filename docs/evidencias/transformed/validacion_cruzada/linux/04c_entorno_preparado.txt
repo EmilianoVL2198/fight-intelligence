@@ -1,0 +1,105 @@
+=== ESTADO DEL REPOSITORIO ===
+=== COMMIT ===
+477160fe490cc708522a06270a91e31228c9f475
+=== BASES GENERADAS ===
+-rw-r--r-- 1 jhond jhond  12M nov 29 22:26 Extraccion_de_Datos/Base_de_datos/extracted.db
+-rw-r--r-- 1 jhond jhond 6.9M nov 29 22:26 Ingesta_de_Datos/Base_de_datos/base_datos.db
+=== SHA-256 EXTRACTED ===
+55886fb3ff9584716160bf3d010f63f8d184d14698dd596260e4d4249a8d3e24  Extraccion_de_Datos/Base_de_datos/extracted.db
+=== PROCESSED ===
+total 8
+drwxrwxr-x 2 jhond jhond 4096 nov 25 23:42 .
+drwxrwxr-x 5 jhond jhond 4096 nov 25 23:42 ..
+-rw-rw-r-- 1 jhond jhond    0 nov 25 23:42 .gitkeep
+=== HERRAMIENTAS NOTEBOOK ===
+Name: nbclient
+Version: 0.11.0
+Summary: A client library for executing notebooks. Formerly nbconvert's ExecutePreprocessor.
+Home-page: https://jupyter.org
+Author: 
+Author-email: Jupyter Development Team <jupyter@googlegroups.com>
+License: BSD 3-Clause License
+
+Copyright (c) 2020-, Jupyter Development Team
+
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+Location: /home/jhond/Escritorio/ProyectoFinal/fight-intelligence/.venv/lib/python3.12/site-packages
+Requires: jupyter-client, jupyter-core, nbformat, traitlets
+Required-by: 
+---
+Name: nbformat
+Version: 5.11.1
+Summary: The Jupyter Notebook format
+Home-page: https://jupyter.org
+Author: 
+Author-email: Jupyter Development Team <jupyter@googlegroups.com>
+License: BSD 3-Clause License
+
+- Copyright (c) 2001-2015, IPython Development Team
+- Copyright (c) 2015-, Jupyter Development Team
+
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+Location: /home/jhond/Escritorio/ProyectoFinal/fight-intelligence/.venv/lib/python3.12/site-packages
+Requires: fastjsonschema, jsonschema, jupyter-core, traitlets
+Required-by: jupytext, nbclient
+---
+Name: ipykernel
+Version: 7.4.0
+Summary: IPython Kernel for Jupyter
+Home-page: https://ipython.org
+Author: 
+Author-email: IPython Development Team <ipython-dev@scipy.org>
+License-Expression: BSD-3-Clause
+Location: /home/jhond/Escritorio/ProyectoFinal/fight-intelligence/.venv/lib/python3.12/site-packages
+Requires: comm, debugpy, ipython, jupyter-client, jupyter-core, matplotlib-inline, nest-asyncio2, packaging, pyzmq, tornado, traitlets
+Required-by: 

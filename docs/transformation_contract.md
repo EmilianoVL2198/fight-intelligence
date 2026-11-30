@@ -1,6 +1,6 @@
 # Fight Intelligence — Contrato técnico TRANSFORMED
 
-**Versión:** 1.0 (propuesta para aprobación conjunta)
+**Versión:** 1.0 (aprobado por ambos integrantes; merge a develop pendiente)
 
 **Base:** develop, e57d01b. Python 3.12, pandas 3.1.1, PyArrow 26.0.1.
 
@@ -224,3 +224,9 @@ B: pruebas de tipos, no mutación, claves/hash, nulos, ceros, fechas, conversion
 ## 9. Límites
 
 No CDC adicional, imputación, modelado dimensional ni interfaz Streamlit en esta fase. Estadísticas históricas potencialmente incompletas se conservan; SERVING decide filtros analíticos. No interpretar indicadores de carrera de MASTER como mediciones históricas verificadas a fecha del combate. Cualquier cambio de interfaz, esquema o regla se acuerda y versiona antes de integrar.
+
+## 10. Registro de aceptación
+
+Validación del commit `477160f` en macOS y Linux Mint: 358 pruebas aprobadas en cada equipo; MASTER 11,441 × 107 y FIGHTER 4,581 × 21; cero duraciones no resueltas; 11,109 combates con estadísticas disponibles y 332 con estadísticas en cero. Reproducibilidad local y preservación de EXTRACTED verificadas. Las huellas SHA-256 del contenido lógico coinciden entre equipos al excluir `row_hash`, sin modificar el linaje ni exigir igualdad binaria de los Parquet.
+
+Ambos integrantes aprobaron el cierre técnico. La fusión a `develop` permanece pendiente. Véase el [informe de integración y evidencias](transformed_integration.md). No se modifican las interfaces, reglas ni esquemas del contrato v1.0.

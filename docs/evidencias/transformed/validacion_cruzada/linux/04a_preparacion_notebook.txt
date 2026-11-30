@@ -1,0 +1,21 @@
+
+=== RAW ===
+Ruta: /home/jhond/Escritorio/ProyectoFinal/fight-intelligence/Ingesta_de_Datos/Base_de_datos/base_datos.db
+Existe: False
+
+=== EXTRACTED ===
+Ruta: /home/jhond/Escritorio/ProyectoFinal/fight-intelligence/Extraccion_de_Datos/Base_de_datos/extracted.db
+Existe: False
+
+=== PROCESSED ===
+Ruta: /home/jhond/Escritorio/ProyectoFinal/fight-intelligence/Transformacion_de_Datos/Processed
+Existe: True
+Contenido: .gitkeep
+
+=== INTEGRIDAD EXTRACTED ===
+PENDIENTE: EXTRACTED no existe.
+
+=== HERRAMIENTAS PARA EL NOTEBOOK ===
+nbformat: Disponible
+nbclient: No disponible
+ipykernel: Disponible

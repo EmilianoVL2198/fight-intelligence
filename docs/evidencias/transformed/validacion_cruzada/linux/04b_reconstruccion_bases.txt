@@ -1,0 +1,72 @@
+=== PREPARACION DE RAW Y EXTRACTED ===
+CSV verificado: master.csv
+CSV verificado: fighter.csv
+
+=== GENERACION RAW ===
+[{'column_count': 93,
+  'ingested_at': '2026-11-30T04:26:00.250852+00:00',
+  'inspected_at': '2026-11-30T04:25:55.264409+00:00',
+  'row_count': 11441,
+  'sha256': '2fbfe9a0590d856c5598dcc88677789b217efe0e451c39b6f6e8eb57f6117d46',
+  'size_bytes': 6281342,
+  'source_file': 'master.csv',
+  'status': 'SUCCESS',
+  'target_table': 'raw_master'},
+ {'column_count': 16,
+  'ingested_at': '2026-11-30T04:26:00.704494+00:00',
+  'inspected_at': '2026-11-30T04:26:00.311295+00:00',
+  'row_count': 4581,
+  'sha256': 'f07996c627bea1c53d66dc640302b2622c45373af652436f951fbda9493670ee',
+  'size_bytes': 450138,
+  'source_file': 'fighter.csv',
+  'status': 'SUCCESS',
+  'target_table': 'raw_fighter'}]
+
+=== GENERACION EXTRACTED ===
+[{'current_count': 11441,
+  'deleted_count': 0,
+  'effective_changes': 11441,
+  'extraction_id': 1,
+  'inserted_count': 11441,
+  'previous_count': 0,
+  'raw_ingestion_id': 1,
+  'source_sha256': '2fbfe9a0590d856c5598dcc88677789b217efe0e451c39b6f6e8eb57f6117d46',
+  'source_table': 'raw_master',
+  'status': 'SUCCESS',
+  'target_table': 'extracted_master',
+  'unchanged_count': 0,
+  'updated_count': 0},
+ {'current_count': 4581,
+  'deleted_count': 0,
+  'effective_changes': 4581,
+  'extraction_id': 2,
+  'inserted_count': 4581,
+  'previous_count': 0,
+  'raw_ingestion_id': 2,
+  'source_sha256': 'f07996c627bea1c53d66dc640302b2622c45373af652436f951fbda9493670ee',
+  'source_table': 'raw_fighter',
+  'status': 'SUCCESS',
+  'target_table': 'extracted_fighter',
+  'unchanged_count': 0,
+  'updated_count': 0}]
+
+=== INTEGRIDAD SQLITE ===
+RAW [('ok',)]
+EXTRACTED [('ok',)]
+
+=== DIMENSIONES EXTRACTED ===
+extracted_master (11441, 94)
+extracted_fighter (4581, 17)
+
+=== PRESERVACION DE FUENTES ===
+master.csv intacto: OK
+fighter.csv intacto: OK
+RAW intacto despues de extraccion: OK
+
+=== HUELLAS LOCALES ===
+RAW SHA-256: c4075a3fbbe651e99ebe1ac03df8ba00737a2f30f88bc7dc709f5984a8886cb4
+EXTRACTED SHA-256: 55886fb3ff9584716160bf3d010f63f8d184d14698dd596260e4d4249a8d3e24
+RAW bytes: 7208960
+EXTRACTED bytes: 11538432
+
+PREPARACION DE BASES: APROBADA
