@@ -25,22 +25,21 @@ def validate_frames(master: pd.DataFrame, fighter: pd.DataFrame) -> None:
         if not frame.row_hash.str.fullmatch(r'[0-9a-f]{64}').fillna(False).all():
             raise ValueError('Invalid row_hash')
     validate_references(master, fighter)
-    required = ['event_id', 'event_name', 'event_date', 'weight_class', 'title_fight',
-                'method', 'finish_round', 'finish_time', 'time_format', 'rounds_fought',
-                'finish_time_seconds', 'duration_unresolved', 'all_fight_stats_zero',
-                'fight_stats_available', 'r_all_career_stats_zero', 'b_all_career_stats_zero']
-    if master[required].isna().any().any() or fighter[['fighter_name', 'all_career_stats_zero']].isna().any().any():
+    required = ['event_id', 'event_date', 'weight_class', 'result_status',
+                'duration_unresolved', 'all_fight_stats_zero', 'fight_stats_available',
+                'r_all_career_stats_zero', 'b_all_career_stats_zero']
+    if master[required].isna().any().any() or fighter['all_career_stats_zero'].isna().any():
         raise ValueError('Missing required values')
-    for col in ['event_id', 'event_name', 'weight_class', 'method', 'finish_time', 'time_format']:
+    for col in ['event_id', 'weight_class']:
         if master[col].str.strip().eq('').any():
             raise ValueError(f'Blank {col}')
-    if fighter.fighter_name.str.strip().eq('').any():
-        raise ValueError('Blank fighter name')
+    if master[['rounds_fought', 'finish_round', 'finish_time_seconds']].lt(0).any().any():
+        raise ValueError('Invalid timing values')
     events = master[['event_id', 'event_name', 'event_date', 'event_location']].drop_duplicates()
     if events.event_id.duplicated().any():
         raise ValueError('Conflicting event attributes')
     stats = [c for c in master if c.startswith(('r_total_', 'b_total_'))]
-    if master[stats].isna().any().any() or master[stats].lt(0).any().any():
+    if master[stats].lt(0).any().any():
         raise ValueError('Invalid fight statistics')
     for c in stats:
         if '_landed' in c:
@@ -49,8 +48,10 @@ def validate_frames(master: pd.DataFrame, fighter: pd.DataFrame) -> None:
                 raise ValueError(f'Landed exceeds attempted: {c}')
         elif c.endswith('_td_success') and master[c].gt(master[c.replace('_success', '_atmp')]).any():
             raise ValueError('Invalid takedowns')
-    zero = master[stats].eq(0).all(axis=1)
-    if not master.all_fight_stats_zero.eq(zero).all() or not master.fight_stats_available.eq(~zero).all():
+    complete = master[stats].notna().all(axis=1)
+    zero = complete & master[stats].eq(0).fillna(False).all(axis=1)
+    available = master.rounds_fought.gt(0).fillna(False) & complete & ~zero
+    if not master.all_fight_stats_zero.eq(zero).all() or not master.fight_stats_available.eq(available).all():
         raise ValueError('Invalid fight statistics flags')
     if not master.duration_unresolved.eq(master.fight_duration_seconds.isna()).all() or master.fight_duration_seconds.dropna().lt(0).any():
         raise ValueError('Invalid duration')

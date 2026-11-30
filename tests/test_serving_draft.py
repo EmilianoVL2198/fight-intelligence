@@ -32,6 +32,7 @@ def inputs():
     m['r_total_sig_landed'] = pd.Series([3, 0, 0], dtype='Int64')
     m['r_total_sig_atmp'] = pd.Series([5, 0, 0], dtype='Int64')
     m['all_fight_stats_zero'] = pd.Series([False, True, True], dtype='boolean')
+    m['rounds_fought'] = pd.Series([1, 0, 0], dtype='Int64')
     m['fight_stats_available'] = ~m.all_fight_stats_zero
     return m, f
 
@@ -59,4 +60,32 @@ def test_invalid(inputs, column, value):
     m, f = inputs
     m.loc[0, column] = value
     with pytest.raises(ValueError):
+        validate_frames(m, f)
+
+
+@pytest.mark.parametrize('column,value', [('rounds_fought', 0), ('rounds_fought', None), ('r_total_sig_landed', None)])
+def test_unavailable_valid(inputs, column, value):
+    m, f = inputs
+    m.loc[0, column] = value
+    m.loc[0, 'fight_stats_available'] = False
+    validate_frames(m, f)
+    m.loc[0, 'fight_stats_available'] = True
+    with pytest.raises(ValueError, match='flags'):
+        validate_frames(m, f)
+
+
+def test_partial_zero_is_not_all_zero(inputs):
+    m, f = inputs
+    m.loc[1, 'r_total_kd'] = None
+    m.loc[1, 'all_fight_stats_zero'] = False
+    validate_frames(m, f)
+    m.loc[1, 'all_fight_stats_zero'] = True
+    with pytest.raises(ValueError, match='flags'):
+        validate_frames(m, f)
+
+
+def test_negative_statistics(inputs):
+    m, f = inputs
+    m.loc[0, 'r_total_kd'] = -1
+    with pytest.raises(ValueError, match='statistics'):
         validate_frames(m, f)

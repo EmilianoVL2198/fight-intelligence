@@ -26,7 +26,7 @@ def verify_sources(source, manifest, manifest_hash):
 def metadata(manifest, manifest_hash):
     now = datetime.now(UTC)
     return pd.DataFrame([
-        {'dataset': name, 'contract_version': '1.0', 'built_at': now,
+        {'dataset': name, 'contract_version': '1.1', 'built_at': now,
              'manifest_sha256': manifest_hash, 'parquet_sha256': entry['sha256'],
              'source_sha256': entry['source_sha256'], 'extraction_id': entry['extraction_id'],
              'source_rows': entry['rows'], 'source_columns': entry['columns']}

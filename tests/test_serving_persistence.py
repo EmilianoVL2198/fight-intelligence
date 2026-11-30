@@ -110,3 +110,25 @@ def test_independent_rebuilds(sources, schema, monkeypatch):
     draft.run_draft(sources, schema)
     assert len(observed) == 4
     assert all(item == observed[0] for item in observed[1:])
+
+
+def test_nullable_persistence(sources, schema):
+    import pandas as pd
+
+    path = sources / 'master.parquet'
+    master = pd.read_parquet(path)
+    for column in ('r_total_sig_landed', 'finish_time', 'finish_time_seconds',
+                   'fight_duration_seconds', 'rounds_fought'):
+        master.loc[0, column] = None
+    master.loc[0, 'duration_unresolved'] = True
+    master.loc[0, 'fight_stats_available'] = False
+    master.to_parquet(path, index=False)
+    manifest_path = sources / 'transformation_manifest.json'
+    manifest = json.loads(manifest_path.read_text())
+    entry = manifest['datasets']['master']
+    entry['sha256'] = sha256(path.read_bytes())
+    entry['quality'] = {c: int(master[c].sum()) for c in entry['quality']}
+    manifest_path.write_text(json.dumps(manifest))
+    result = draft.run_draft(sources, schema)
+    assert result['counts']['fact_fighter_performance'] == 6
+    assert result['reproducible'] and result['sources_unchanged']
