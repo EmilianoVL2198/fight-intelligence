@@ -1,0 +1,35 @@
+"""Fight Intelligence entry point."""
+
+import sys
+from pathlib import Path
+from subprocess import TimeoutExpired
+
+import streamlit as st
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from components.layout import navigation
+from data_access.demo_provider import DemoProvider
+from data_access.duckdb_provider import DuckDBProvider
+from views.overview import render
+
+from Utilidades.config import SERVING_DB
+
+st.set_page_config(page_title="Fight Intelligence", page_icon="🥊", layout="wide")
+mode, page = navigation()
+if mode == "DEMO":
+    st.warning("DEMO — synthetic data, not academic results.")
+    provider = DemoProvider()
+else:
+    st.info("SERVING — real data source, read-only.")
+    provider = DuckDBProvider(SERVING_DB)
+if page == "Overview":
+    try:
+        render(provider)
+    except (OSError, RuntimeError, ValueError, TimeoutExpired) as exc:
+        st.error(f"{mode} data unavailable: {exc}")
+else:
+    st.header(page)
+    st.info("This module is planned for a later block.")
