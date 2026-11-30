@@ -25,7 +25,13 @@ if mode == "DEMO":
 else:
     st.info("SERVING — real data source, read-only.")
     provider = DuckDBProvider(SERVING_DB)
-if page in ("Overview", "Fighter Explorer", "Fighter Comparison"):
+if page in (
+    "Overview",
+    "Fighter Explorer",
+    "Fighter Comparison",
+    "Rankings",
+    "Events & Divisions",
+):
     try:
         if page == "Fighter Explorer":
             from views.fighter_explorer import render as render_explorer
@@ -35,6 +41,14 @@ if page in ("Overview", "Fighter Explorer", "Fighter Comparison"):
             from views.fighter_comparison import render as render_comparison
 
             render_comparison(provider)
+        elif page == "Rankings":
+            from views.rankings import render as render_rankings
+
+            render_rankings(provider)
+        elif page == "Events & Divisions":
+            from views.events_divisions import render as render_events
+
+            render_events(provider)
         else:
             render(provider)
     except (OSError, RuntimeError, ValueError, TimeoutExpired) as exc:

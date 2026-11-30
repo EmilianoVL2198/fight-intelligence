@@ -1,0 +1,68 @@
+"""Rankings at official overall or original weight-class grain."""
+
+import plotly.graph_objects as go
+from components.fighter_metrics import fighter_labels
+from components.ranking_metrics import RANK_METRICS, rank_fighters
+
+import streamlit as st
+
+
+def render(provider):
+    st.header("Rankings")
+    overall = provider.read("vw_fighter_summary")
+    divisions = provider.read("vw_fighter_division_summary")
+    categories = sorted(divisions["weight_class"].unique().tolist())
+    scope = st.selectbox(
+        "Ranking scope",
+        [None, *categories],
+        format_func=lambda x: "Overall" if x is None else x,
+    )
+    frame = (
+        overall if scope is None else divisions.loc[divisions["weight_class"].eq(scope)]
+    )
+    left, right = st.columns(2)
+    metric = left.selectbox(
+        "Ranking metric", list(RANK_METRICS), format_func=RANK_METRICS.get
+    )
+    limit = right.selectbox("Top fighters", [10, 20, 50], index=1)
+    left, right = st.columns(2)
+    minimum = left.number_input("Minimum fights", min_value=1, value=1, step=1)
+    stats = right.number_input(
+        "Minimum fights with stats", min_value=0, value=0, step=1
+    )
+    st.caption(
+        "Official summary metrics. Missing values excluded; ties ordered by fighter ID. "
+        "Lower is better for strikes absorbed/min; other metrics are descending, not a prediction."
+    )
+    ranked = rank_fighters(frame, metric, minimum, stats, limit)
+    if ranked.empty:
+        st.info("No fighters meet the selected criteria.")
+        return
+    labels = fighter_labels(ranked)
+    names = ranked["fighter_id"].map(labels).tolist()
+    values = ranked[metric].astype(float).tolist()
+    fig = go.Figure(
+        go.Bar(
+            x=values,
+            y=names,
+            orientation="h",
+            marker_color="#3B82F6",
+            text=[f"{v:.1f}" for v in values],
+            textposition="auto",
+        )
+    )
+    fig.update_yaxes(type="category", autorange="reversed")
+    fig.update_xaxes(title=RANK_METRICS[metric], rangemode="tozero")
+    fig.update_layout(
+        template="plotly_dark",
+        paper_bgcolor="#161D27",
+        plot_bgcolor="#161D27",
+        height=max(300, 28 * len(names) + 100),
+    )
+    st.plotly_chart(fig, use_container_width=True)
+    table = ranked[
+        ["fighter_id", "fights", "stats_fights", "timed_stats_fights", metric]
+    ].copy()
+    table.insert(0, "Fighter", names)
+    table.insert(0, "Position", range(1, len(table) + 1))
+    st.dataframe(table.rename(columns={metric: RANK_METRICS[metric]}), hide_index=True)
