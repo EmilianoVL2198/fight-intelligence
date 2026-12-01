@@ -10,7 +10,12 @@ El tablero está orientado a analistas deportivos y aficionados de MMA interesad
 
 ## Fuentes
 
-Fuente declarada en el repositorio: [UFC Datasets 1994–2026, Kaggle](https://www.kaggle.com/datasets/neelagiriaditya/ufc-datasets-1994-2025), licencia declarada CC0. Verificar la versión y licencia de la descarga antes de redistribuirla.
+Fuente declarada en el repositorio: [UFC Datasets 1994–2026, Kaggle](https://www.kaggle.com/datasets/neelagiriaditya/ufc-datasets-1994-2025), licencia declarada CC0. La ficha de Kaggle consultada el 1 de diciembre de 2026 declara CC0 (Public Domain), fuente UFCStats.com y cobertura del 12 de noviembre de 1993 al 8 de agosto de 2026; actualización prevista trimestral. El número exacto de versión no es visible. La instantánea certificada se identifica por fecha de corte y SHA-256 de los CSV. La declaración CC0 no constituye una verificación jurídica independiente de los derechos de la fuente original.
+
+- `master.csv`: `61e69306df626af77f8730b4e8a46306769c2c0ef5366a6bf51046f24dc1c741`
+- `fighter.csv`: `5a55b4cacf0b7e6799f27fab6c001527f0db3c1fe8af14b13d6f550b58149882`
+
+Evidencia: `docs/evidencias/procedencia/kaggle.png`.
 
 | Archivo CSV | Granularidad | Filas de referencia | Columnas | Clave natural |
 |---|---|---:|---:|---|
@@ -215,4 +220,4 @@ Licenciatura en Inteligencia Artificial y Ciencia de los Datos. La licencia del 
 
 ## Certificación final
 
-Se verificaron seis notebooks (67 celdas, 33.711 s), siete vistas, 206 archivos del inventario provisional y 80 del inventario de evidencias (sin contar el propio inventario). La base autónoma coincide con SERVING. Las diez capturas fueron comunicadas como revisadas; el registro automático conserva revisión manual pendiente. CSS/SVG sustituyen el banner PNG externo. No se realizó una segunda reconstrucción integral desde CSV. Pendientes: aprobación conjunta de diferencias de rúbrica y PDF, verificación de licencia y versión de la descarga, limpieza e inventario del ZIP oficial. El PDF de revisión ya fue inspeccionado; no se requiere repetir la certificación si se conserva la identidad técnica.
+Se verificaron seis notebooks (67 celdas, 33.711 s), siete vistas, 206 archivos del inventario provisional y 80 del inventario de evidencias (sin contar el propio inventario). La base autónoma coincide con SERVING. Las diez capturas fueron comunicadas como revisadas; el registro automático conserva revisión manual pendiente. CSS/SVG sustituyen el banner PNG externo. No se realizó una segunda reconstrucción integral desde CSV. Pendientes: aprobación conjunta de diferencias de rúbrica y PDF, limpieza e inventario del ZIP oficial. El PDF de revisión ya fue inspeccionado; no se requiere repetir la certificación si se conserva la identidad técnica.

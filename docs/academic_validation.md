@@ -41,4 +41,11 @@ Commit `a9b2b28db56680d07b8445c57b8a0cb592a40453`: 466 pruebas aprobadas en 13.2
 
 La suite integrada registró cero fallos y cero omisiones; Ruff check y format aprobaron 12 archivos del alcance acordado. Se verificaron siete vistas, siete restricciones PK y diez FK sin huérfanos, y la copia autónoma de SERVING. Las diez capturas se revisaron manualmente; el JSON automático conserva `manual_ui: pending`. Los avisos TCP de Jupyter no impidieron la ejecución. La discrepancia histórica de hashes RAW y las mejoras menores de A2 (cierre explícito de conexión, JSON estricto y prueba integral con Parquet real) se conservan como observaciones, no como correcciones implementadas.
 
-Quedan pendientes la verificación de fuente/licencia y versión descargada, la aceptación conjunta de las diferencias de rúbrica (alias, fachada, bases separadas, dimensiones compartidas y CSS/SVG), la aprobación del PDF y el inventario oficial. No se autorizan cambios funcionales ni merges compartidos mediante este documento.
+Quedan pendientes la aceptación conjunta de las diferencias de rúbrica (alias, fachada, bases separadas, dimensiones compartidas y CSS/SVG), la aprobación del PDF y el inventario oficial. No se autorizan cambios funcionales ni merges compartidos mediante este documento.
+
+## Procedencia de la instantánea
+
+La ficha de Kaggle consultada el 1 de diciembre de 2026 declara CC0 (Public Domain), fuente UFCStats.com y cobertura del 12 de noviembre de 1993 al 8 de agosto de 2026; actualización prevista trimestral. El número exacto de versión no es visible. La instantánea certificada se identifica por fecha de corte y SHA-256 de los CSV. La declaración CC0 no constituye una verificación jurídica independiente de los derechos de la fuente original.
+
+- `master.csv`: `61e69306df626af77f8730b4e8a46306769c2c0ef5366a6bf51046f24dc1c741`
+- `fighter.csv`: `5a55b4cacf0b7e6799f27fab6c001527f0db3c1fe8af14b13d6f550b58149882`

@@ -16,7 +16,7 @@ Se contrastó el documento del profesor con el código y las salidas guardadas d
 | R02 Usuario objetivo (2) | Tablero de análisis deportivo | `README.md` | Analistas y aficionados de MMA | C | Confirmar en revisión conjunta |
 | R03 Tablero o modelo (2) | Tablero de seis secciones | `streamlit/app.py` | Navegación y código | C | Conservar capturas finales |
 | R04 Uno o dos datasets nuevos (2) | MASTER y FIGHTER | `README.md`, `Codes/INGESTA.ipynb` | Confirmación de Jhon de que no se reutilizaron datos de actividades 1–3 | C | Conservar confirmación del equipo |
-| R05 Columnas pertinentes, medida y miles de filas (2) | Combates, resultados, estadísticas y perfiles | `README.md`, `docs/data_contract.md` | 11,441 × 93 y 4,581 × 16 declarados; filas en INGESTA | C | Verificar metadatos de fuente y versión descargada |
+| R05 Columnas pertinentes, medida y miles de filas (2) | Combates, resultados, estadísticas y perfiles | `README.md`, `docs/data_contract.md` | 11,441 × 93 y 4,581 × 16 declarados; filas en INGESTA | C | Ficha Kaggle verificada; versión numérica no visible, instantánea identificada por SHA-256 |
 | R06 Cada capa lee solo de la anterior (3) | CSV → SQLite RAW → SQLite EXTRACTED → Parquet → DuckDB → vistas | `Utilidades/config.py`, `ingestion.py`, `extraction.py`, `transformation.py`, `serving.py`, `streamlit/data_access/duckdb_provider.py` | Rutas, contratos y reconstrucción aislada certificada | C | Conservar evidencia de reconstrucción aislada |
 | R07 RAW: CSV y tablas raw en base_datos.db (3,5) | Ingesta transaccional | `Utilidades/ingestion.py`, `Codes/INGESTA.ipynb` | CSV y DB incluidos en inventario certificado | C | Conservar en ZIP oficial |
 | R08 EXTRACTED: tablas y metadatos (3,5) | Snapshots y metadatos en extracted.db separado | `Utilidades/extraction.py` | DB separada incluida y conciliada | P | Aprobar diferencia de arquitectura |
@@ -38,7 +38,7 @@ Se contrastó el documento del profesor con el código y las salidas guardadas d
 | R24 Modelo joblib (4,5) | Modalidad A, sin ML | `README.md` | Alcance explícito | NA | No agregar modelo |
 | R25 Orden y nombres de carpetas (4,5) | Estructura por capas | Inventario Git | Directorios presentes; diferencias R08–R13, R16, R21 | P | Revisar paquete académico completo |
 | R26 Portada con nombres, códigos, materia, fecha (6) | Portada modular LaTeX | `docs/report/sections/00_portada.tex` | Portada completa | C | Revisión conjunta |
-| R27 Propósito y fuente con etiqueta, nombre, URL, formato y justificación (6) | Pregunta y fuente en README | `README.md` | Propósito y URL documentados; licencia no verificada | P | Verificar condiciones de fuente |
+| R27 Propósito y fuente con etiqueta, nombre, URL, formato y justificación (6) | Pregunta y fuente en README | `README.md` | Propósito, URL, licencia declarada y cobertura documentados | C | Versión numérica no visible; conservar SHA-256 |
 | R28 Mapa completo con productos (6) | Seis diagramas Mermaid | `docs/diagrams/` | Seis diagramas vectoriales | C | Conservar diagramas revisados |
 | R29 Sección RAW con filas/columnas (6) | Evidencias de ingesta | `Codes/INGESTA.ipynb`, `docs/evidencias/raw/` | Reporte RAW y dimensiones | C | Revisión PDF |
 | R30 Sección EXTRACTED con conciliación y CDC (6) | Notebook y contrato | `Codes/EXTRACCION.ipynb`, `docs/extracted_integration.md` | Reporte EXTRACTED y CDC | C | Revisión PDF |
@@ -115,4 +115,4 @@ Commit `a9b2b28db56680d07b8445c57b8a0cb592a40453`: 466 pruebas en 13.20 s, 63/63
 
 ## Pendientes vigentes
 
-Verificar licencia y versión de los datos; aprobar conjuntamente diferencias de rúbrica y PDF; comprobar identidad técnica tras la conciliación; limpiar y construir el ZIP oficial, actualizar inventarios y SHA-256 y realizar auditoría independiente. Los estados P se conservan donde falta aceptación académica o empaquetado definitivo. No equivalen a una calificación del profesor. Consultar `docs/academic_validation.md` para las limitaciones técnicas.
+aprobar conjuntamente diferencias de rúbrica y PDF; comprobar identidad técnica tras la conciliación; limpiar y construir el ZIP oficial, actualizar inventarios y SHA-256 y realizar auditoría independiente. Los estados P se conservan donde falta aceptación académica o empaquetado definitivo. No equivalen a una calificación del profesor. Consultar `docs/academic_validation.md` para las limitaciones técnicas.
