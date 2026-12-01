@@ -70,3 +70,7 @@ htmlcov/
 /Transformacion_de_Datos/Logs/lineage_transformed_master.json
 /Transformacion_de_Datos/Logs/lineage_transformed_fighter.json
 /Transformacion_de_Datos/Logs/transformacion_log.jsonl
+
+# Bitácoras académicas generadas
+/Transformacion_de_Datos/Reportes/bitacora_transformed_master.csv
+/Transformacion_de_Datos/Reportes/bitacora_transformed_fighter.csv
