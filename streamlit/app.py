@@ -6,16 +6,13 @@ from subprocess import TimeoutExpired
 
 import streamlit as st
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from components.layout import navigation
 from data_access.demo_provider import DemoProvider
 from data_access.duckdb_provider import DuckDBProvider
+from serving_path import resolve_serving_db
 from views.overview import render
-
-from Utilidades.config import SERVING_DB
 
 st.set_page_config(page_title="Fight Intelligence", page_icon="🥊", layout="wide")
 from components.presentation import apply_style
@@ -27,7 +24,7 @@ if mode == "DEMO":
     provider = DemoProvider()
 else:
     st.info("SERVING — real data source, read-only.")
-    provider = DuckDBProvider(SERVING_DB)
+    provider = DuckDBProvider(resolve_serving_db())
 if page in (
     "Overview",
     "Fighter Explorer",
