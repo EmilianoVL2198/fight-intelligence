@@ -42,3 +42,15 @@
 .fi-record {font-size:clamp(32px,4vw,60px);font-weight:900;font-style:italic;line-height:1.15;}
 .fi-rate {color:var(--corner);font-size:32px;font-weight:850;margin:16px 0;}
 .fi-rate small {font-size:11px;color:#B8BEC8;letter-spacing:1px;}
+
+/* Block 04: compact athlete cards and consistent dashboard spacing. */
+.fi-fighter {padding:clamp(14px,1.5vw,22px);}
+.fi-athlete {margin:14px 0;gap:12px;}
+.fi-monogram {width:60px;height:60px;font-size:25px;}
+.fi-record {font-size:clamp(30px,3.2vw,48px);}
+.fi-rate {margin:8px 0;font-size:28px;}
+.fi-id {font-size:10px;letter-spacing:.4px;}
+.fi-fighter .fi-kicker {font-size:10px;}
+[data-testid="stSidebar"] [role="radiogroup"] label {transition:background .15s ease;}
+[data-testid="stSidebar"] [role="radiogroup"] label:hover {background:#20232A;}
+@media(prefers-reduced-motion:reduce){[data-testid="stSidebar"] [role="radiogroup"] label{transition:none;}}
