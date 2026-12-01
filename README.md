@@ -1,187 +1,174 @@
+# Fight Intelligence — Combat Sports Analytics
 
-# Fight Intelligence
-### Combat Sports Analytics
+Proyecto académico de Fundamentos de Ingeniería de Datos, Universidad de Guadalajara, 2026. Estado: pipeline y dashboard integrados en `integration/final` (base documental `1af5d52`); revisión y entrega definitiva pendientes.
 
-![Status](https://img.shields.io/badge/Status-In%20Development-orange)
-![Python](https://img.shields.io/badge/Python-3.12-blue)
-![DuckDB](https://img.shields.io/badge/DuckDB-Analytics-yellow)
-![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-red)
-![License](https://img.shields.io/badge/License-MIT-green)
+## Propósito
 
-## Descripción
+¿Qué patrones de rendimiento técnico están asociados con la victoria en los combates de MMA y cómo pueden utilizarse para comparar los perfiles competitivos de los peleadores?
 
-Fight Intelligence es un proyecto de Ingeniería de Datos
-orientado al análisis del rendimiento técnico y competitivo
-de peleadores de artes marciales mixtas (MMA).
+El tablero está orientado a analistas deportivos interesados en explorar resultados históricos, comparar perfiles y evaluar la disponibilidad de estadísticas (usuario objetivo propuesto, pendiente de aprobación conjunta). El alcance es descriptivo: no se realizan predicciones, entrenamiento de modelos ni inferencias causales.
 
-El proyecto busca transformar datos históricos de combates
-en información estructurada, confiable y accesible mediante
-un pipeline reproducible y un tablero analítico interactivo.
+## Fuentes
 
-## Pregunta de negocio
+Fuente declarada en el repositorio: [UFC Datasets 1994–2026, Kaggle](https://www.kaggle.com/datasets/neelagiriaditya/ufc-datasets-1994-2025), licencia declarada CC0. Verificar la versión y licencia de la descarga antes de redistribuirla.
 
-¿Qué patrones de rendimiento técnico están asociados con
-la victoria en los combates de MMA y cómo pueden utilizarse
-para comparar los perfiles competitivos de los peleadores?
+| Archivo CSV | Granularidad | Filas de referencia | Columnas | Clave natural |
+|---|---|---:|---:|---|
+| master.csv | Combate | 11,441 | 93 | fight_id |
+| fighter.csv | Peleador | 4,581 | 16 | fighter_id |
 
-## Objetivos
+Descargar los archivos desde la fuente o utilizar las copias originales conservadas por el equipo. Colocarlos sin modificaciones en `Ingesta_de_Datos/Datasets_raw/`, con los nombres exactos de la tabla. No subir credenciales ni datos generados a Git. Las huellas físicas pueden variar por finales de línea; consultar el [contrato RAW](docs/data_contract.md) y la [validación cruzada](docs/transformed_integration.md).
 
-- Implementar un pipeline de Ingeniería de Datos.
-- Garantizar la calidad y trazabilidad de la información.
-- Construir un modelo dimensional para consultas analíticas.
-- Identificar patrones históricos de rendimiento deportivo.
-- Desarrollar un comparador interactivo de peleadores.
-- Aplicar buenas prácticas de desarrollo colaborativo.
-
-## Arquitectura propuesta y avance
+## Arquitectura
 
 ```mermaid
 flowchart LR
-    A[CSV / Kaggle] --> B[RAW / SQLite]
-    B --> C[EXTRACTED]
-    C --> D[TRANSFORMED / Parquet]
-    D --> E[SERVING / DuckDB]
-    E --> F[Streamlit]
+ A[CSV] --> B[RAW SQLite]
+ B --> C[EXTRACTED SQLite y CDC]
+ C --> D[TRANSFORMED Parquet y manifiesto]
+ D --> E[SERVING DuckDB]
+ E --> F[Streamlit y Plotly]
 ```
 
-## Fuentes de datos
+Cada capa consume los productos de la anterior. SQLite conserva datos y trazabilidad transaccional; Pandas permite normalizar y validar; PyArrow escribe Parquet columnar; DuckDB organiza hechos, dimensiones y métricas analíticas; Streamlit y Plotly presentan resultados interactivos. Pytest y Ruff verifican comportamiento y calidad del código; Git permite revisar cambios por ramas.
 
-**UFC Datasets 1994–2026**
+## Estructura
 
-Fuente: [Kaggle](https://www.kaggle.com/datasets/neelagiriaditya/ufc-datasets-1994-2025)
-
-Licencia declarada: CC0 - Public Domain.
-
-| Dataset | Registros | Columnas |
-|---|---:|---:|
-| master.csv | 11,441 | 93 |
-| fighter.csv | 4,581 | 16 |
-
-Los archivos originales no se incluyen en el repositorio.
-Se documentará su procedimiento de adquisición.
-
-## Stack tecnológico
-
-| Tecnología | Propósito |
+| Ruta | Responsabilidad |
 |---|---|
-| Python | Desarrollo del pipeline |
-| Pandas | Procesamiento de datos |
-| SQLite | Persistencia inicial |
-| Apache Parquet | Almacenamiento columnar |
-| DuckDB | Data Warehouse analítico |
-| Streamlit | Aplicación interactiva |
-| Plotly | Visualización |
-| Pytest | Pruebas automatizadas |
-| Ruff | Calidad del código |
-| Git y GitHub | Control de versiones |
+| `Codes/` | Notebooks de ingesta, auditoría, CDC, extracción, transformación y SERVING |
+| `Utilidades/` | Módulos especializados y configuración de rutas |
+| `Ingesta_de_Datos/` | CSV originales y base RAW |
+| `Extraccion_de_Datos/` | Base EXTRACTED y estructura de logs |
+| `Transformacion_de_Datos/` | Parquet, manifiesto y estructura de reportes |
+| `Modelado_de_Datos/` | Base analítica DuckDB |
+| `streamlit/` | Aplicación, componentes, vistas y proveedores |
+| `tests/` | Pruebas automatizadas |
+| `docs/` | Contratos, evidencias, auditoría y reporte |
 
-## Estructura del proyecto
+## Instalación en macOS y Linux
 
-```text
-fight-intelligence/
-├── Codes/
-├── Utilidades/
-├── Ingesta_de_Datos/
-├── Extraccion_de_Datos/
-├── Transformacion_de_Datos/
-├── Modelado_de_Datos/
-├── streamlit/
-├── tests/
-├── docs/
-├── requirements.txt
-├── requirements-lock.txt
-├── .gitignore
-└── README.md
-```
-
-## Instalación
-
-Clonar el repositorio:
+Se requiere acceso al repositorio privado, Python 3.12, Git y un editor con soporte Jupyter (por ejemplo, VS Code con extensiones Python y Jupyter). Ejecutar desde la raíz del proyecto. Para reproducir la base integrada, seleccionar la rama correspondiente; durante la revisión documental se utiliza `docs/final-documentation`.
 
 ```bash
 git clone https://github.com/EmilianoVL2198/fight-intelligence.git
 cd fight-intelligence
-```
-
-Crear un entorno virtual:
-
-```bash
-python3 -m venv .venv
-```
-
-Activar en macOS o Linux:
-
-```bash
+git switch --track origin/integration/final
+python3.12 -m venv .venv
 source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pip check
+python --version
 ```
 
-Activar en Windows PowerShell:
+Si `python3.12` no está disponible con ese nombre, comprobar que `python3` corresponde a Python 3.12 antes de crear el entorno. Si ya existe la rama local, usar `git switch integration/final` en lugar de crearla otra vez.
 
-```powershell
-.venv\Scripts\Activate.ps1
-```
+Las versiones directas declaradas son Pandas 3.1.1, NumPy 2.5.5, PyArrow 26.0.1, DuckDB 2.0.1, Streamlit 1.67.0, Plotly 7.2.0, Kaggle 2.2.5, ipykernel 7.4.0, Pytest 9.2.0 y Ruff 0.17.6. `requirements-lock.txt` registra dependencias adicionales, incluidas algunas específicas de plataforma; no se garantiza que sea instalable sin cambios en todos los sistemas. No modificar las dependencias oficiales sin aprobación conjunta.
 
-Instalar dependencias:
+Seleccionar `.venv` como kernel de los notebooks. Los entornos comunicados son macOS con Python 3.12.9 y Linux Mint con Python 3.12.3. La ejecución completa de SERVING debe realizarse en un equipo compatible con DuckDB.
+
+## Ejecución reproducible
+
+Antes de reconstruir, cerrar Streamlit y otras conexiones a las bases, conservar copias de productos existentes si son necesarios y verificar los CSV. Los siguientes pasos generan o actualizan archivos locales ignorados por Git. Ejecutar en orden y detenerse si falla una validación.
+
+### 1. RAW
+
+Ejecutar `Codes/INGESTA.ipynb` con los CSV disponibles. El notebook llama a `run_ingestion()` de `Utilidades/ingestion.py`, genera `Ingesta_de_Datos/Base_de_datos/base_datos.db` y comprueba integridad y conteos. Ejecutar también `Codes/AUDITORIA_RAW.ipynb` para revisar calidad, claves, nulos y estadísticas.
+
+### 2. EXTRACTED
+
+Ejecutar `Codes/EXTRACCION.ipynb` con `EXECUTE_EXTRACTION = True`. Para comprobar idempotencia, activar `EXECUTE_IDEMPOTENCY_TEST = True` cuando RAW no haya cambiado. La salida es `Extraccion_de_Datos/Base_de_datos/extracted.db`, con snapshots, metadatos y cambios CDC. `Codes/CDC_DEMO.ipynb` complementa la demostración del mecanismo. Restaurar los controles a `False` cuando no se deseen escrituras.
+
+Consultar [extracción](docs/extraction_contract.md), [CDC](docs/cdc_contract.md) e [integración EXTRACTED](docs/extracted_integration.md).
+
+### 3. TRANSFORMED
+
+Ejecutar `Codes/TRANSFORMACION.ipynb` con `EXECUTE_FULL = True`. Mantener `PUBLISH_PRODUCTION = False` para validar temporalmente; cambiarlo a `True` para generar los productos que consume SERVING. Se publican `master.parquet`, `fighter.parquet` y `transformation_manifest.json` en `Transformacion_de_Datos/Processed/`. Restaurar los controles a `False` cuando no se requiera ejecución.
+
+La transformación conserva claves y registros, normaliza tipos y texto, deriva métricas y distingue nulos de ceros. Consultar [contrato v1.0](docs/transformation_contract.md) e [integración TRANSFORMED](docs/transformed_integration.md).
+
+### 4. SERVING
+
+En un equipo compatible, ejecutar `Codes/SERVING.ipynb` con `PUBLICAR = True`. El notebook llama a `build_serving()` de `Utilidades/serving.py`. El constructor verifica los productos TRANSFORMED, genera el modelo dimensional y publica `Modelado_de_Datos/serving.db` tras las validaciones. Restaurar `PUBLICAR = False` para consultar la base sin reconstruirla.
+
+El modelo contiene `dim_date`, `dim_event`, `dim_weight_class`, `dim_fighter`, `fact_fight`, `fact_fighter_performance` y `serving_metadata`. Las tablas de hechos representan combates y participaciones individuales, respectivamente. Consultar [contrato v1.1](docs/serving_contract.md) y [DDL](docs/serving_schema.sql).
+
+### Alternativa desde Python
+
+Los siguientes comandos llaman a las funciones existentes con sus rutas predeterminadas. No sustituyen la entrega de notebooks ejecutados ni las auditorías de cada capa. Ejecutar uno por uno, revisar sus resultados y no continuar si falla alguno.
 
 ```bash
-python -m pip install -r requirements.txt
+python -c 'from Utilidades.ingestion import run_ingestion; print(run_ingestion())'
+python -c 'from Utilidades.extraction import run_extraction; print(run_extraction())'
+python -c 'from Utilidades.transformation import run_transformation; print(run_transformation())'
+python -c 'from Utilidades.serving import build_serving; print(build_serving())'
 ```
 
-## Ejecución de RAW y EXTRACTED
+## Dashboard
 
-Colocar `master.csv` y `fighter.csv` en `Ingesta_de_Datos/Datasets_raw/`. Ejecutar `Codes/INGESTA.ipynb` para generar RAW y revisar `Codes/AUDITORIA_RAW.ipynb`. Utilizar el kernel del entorno virtual del proyecto.
+Desde la raíz del proyecto, con el entorno activado:
 
-En `Codes/EXTRACCION.ipynb`, activar `EXECUTE_EXTRACTION` únicamente cuando se desee escribir en EXTRACTED. Activar `EXECUTE_IDEMPOTENCY_TEST` para comprobar una segunda ejecución sin modificaciones de RAW. Mantener ambos controles en `False` cuando no se requieran escrituras. Cada extracción exitosa agrega metadatos incluso sin cambios efectivos.
+```bash
+python -m streamlit run streamlit/app.py
+```
+
+Seleccionar la fuente en el menú lateral:
+
+- **DEMO:** datos sintéticos, sin necesidad de base DuckDB. No representan resultados académicos.
+- **SERVING:** datos reales de `Modelado_de_Datos/serving.db`, consultados en solo lectura. El proveedor ejecuta DuckDB en un subproceso y valida columnas y tipos; no sustituye silenciosamente datos reales por sintéticos si hay errores.
+
+| Sección | Utilidad |
+|---|---|
+| Overview | Actividad histórica, resultados y cobertura |
+| Fighter Explorer | Perfil, métricas e historial individual |
+| Fighter Comparison | Comparación de perfiles y enfrentamientos directos |
+| Rankings | Ordenamiento de métricas con filtros y umbrales |
+| Events & Divisions | Exploración de eventos y categorías |
+| Data Quality | Cobertura, incidencias y conciliaciones |
+
+Las vistas consumidas son `vw_fight_overview`, `vw_fighter_performance`, `vw_fighter_summary`, `vw_fighter_division_summary`, `vw_event_summary`, `vw_weight_class_summary` y `vw_data_quality`. Las métricas agregadas pertenecen a SERVING; el tablero presenta y filtra los resultados según el alcance disponible.
+
+La guía describe el dashboard integrado en `1af5d52`, no el rediseño Octagon Pro todavía en revisión. La carpeta autónoma solicitada por el profesor sigue pendiente de preparación conjunta: el código actual utiliza `Utilidades/config.py` y la base de `Modelado_de_Datos/`.
+
+## Pruebas y calidad
+
+En un equipo compatible con DuckDB:
 
 ```bash
 python -m pytest -q
-python -m ruff check Utilidades/extraction.py Utilidades/cdc.py tests/test_extraction.py tests/test_cdc.py
+python -m ruff check Utilidades/ streamlit/ tests/
+python -m ruff format --check streamlit/ tests/test_dashboard_*.py
 ```
 
-La integración reportó 226 pruebas aprobadas, 16,022 registros extraídos y cero cambios efectivos en la segunda ejecución. Consultar [informe de integración](docs/extracted_integration.md), [contrato de extracción](docs/extraction_contract.md) y [contrato CDC](docs/cdc_contract.md). La integración fue aprobada e incorporada a `develop` mediante el commit `e57d01b`.
+Para validar solamente el dashboard en modo sintético:
 
-## Ejecución de TRANSFORMED
+```bash
+python -m pytest tests/test_dashboard_*.py -v
+```
 
-Con EXTRACTED disponible, ejecutar `Codes/TRANSFORMACION.ipynb` con el kernel del entorno virtual. Activar `EXECUTE_FULL=True` y mantener `PUBLISH_PRODUCTION=False` para validar en un directorio temporal. Activar la publicación únicamente cuando se requiera generar los archivos de producción. Mantener ambos controles en `False` cuando no se requiera ejecutar el pipeline.
+No se garantiza que todas las comprobaciones de estilo global pasen en el commit integrado sin una ejecución final. No aplicar correcciones automáticas sobre módulos compartidos desde la rama documental.
 
-La integración del contrato v1.0 fue validada sobre `477160f` en macOS y Linux Mint: 358 pruebas aprobadas en cada equipo, MASTER de 11,441 × 107 y FIGHTER de 4,581 × 21, cero duraciones no resueltas y EXTRACTED intacto. Las huellas lógicas coinciden entre plataformas, excluyendo `row_hash` por diferencias de linaje; esto no implica igualdad binaria de Parquet.
+| Evidencia histórica | Resultado | Referencia |
+|---|---|---|
+| EXTRACTED | 16,022 registros y 226 pruebas aprobadas | `docs/extracted_integration.md` |
+| TRANSFORMED | 358 pruebas, 11,441 × 107 y 4,581 × 21 | `docs/transformed_integration.md` y evidencias cruzadas |
+| Dashboard DEMO | 43 pruebas aprobadas | Ejecución Linux del bloque 6, commit `0a7ed5d` |
 
-Consultar el [contrato TRANSFORMED](docs/transformation_contract.md) y el [informe de integración](docs/transformed_integration.md). Ambos integrantes aprobaron el cierre; la fusión a `develop` está pendiente.
+La equivalencia lógica de TRANSFORMED entre macOS y Linux excluye `row_hash` por diferencias de linaje; no implica igualdad binaria de los archivos. Las 442 pruebas de integración y el tiempo de lectura de SERVING comunicados por el equipo requieren evidencia final antes de declararse resultados verificados en este README.
 
-## Roadmap
+## Limitaciones y entrega
 
-- [x] Definición del problema de negocio.
-- [x] Selección y auditoría de datasets.
-- [x] Configuración del entorno colaborativo.
-- [x] Ingesta de datos.
-- [x] Auditoría de calidad RAW.
-- [x] Extracción y control de cambios (validación técnica en rama de integración).
-- [x] Aprobación conjunta e integración de EXTRACTED a develop.
-- [x] Transformación y validación.
-- [x] Aprobación conjunta de TRANSFORMED.
-- [ ] Integración de TRANSFORMED a develop.
-- [ ] Modelado dimensional.
-- [ ] Desarrollo del tablero analítico.
-- [ ] Pruebas y documentación.
-- [ ] Publicación de la versión 1.0.0.
+- El análisis es histórico y descriptivo; no establece causalidad ni predice ganadores.
+- Hay combates sin estadísticas y categorías originales sin clasificación definitiva. Los denominadores inválidos no deben interpretarse como métricas cero.
+- DuckDB 2.0.1 produjo una instrucción ilegal en Linux Mint sobre Intel Core i5-3210M. La causa exacta no está confirmada. Se prioriza validar SERVING en el equipo compatible de Emiliano; no se ha aprobado un cambio de versión.
+- Los nombres y formatos de algunos productos difieren de los solicitados por el profesor. Consultar [auditoría de cumplimiento](docs/final_audit.md) para las acciones pendientes.
+- El ZIP académico debe incluir los productos generados, notebooks ejecutados, aplicación portable y reporte PDF. Un `git archive` no constituye por sí solo la entrega. No incorporar esos productos a Git mediante `git add -f`.
 
-## Autores
+## Colaboración y autores
 
-- Emiliano Villalobos Luevano
-- Jhonatan Enrique Diaz Campos
+- Emiliano Villalobos Luevano: ingesta, orquestación de extracción y transformación, transformación FIGHTER, SERVING y rediseño visual en curso.
+- Jhonatan Enrique Diaz Campos: auditoría RAW, motor CDC, transformación MASTER, dashboard inicial y documentación final.
 
-Licenciatura en Inteligencia Artificial y Ciencia de los Datos.
+Integración, validación cruzada y aprobación académica son actividades conjuntas. Consultar [CONTRIBUTING.md](CONTRIBUTING.md). No realizar merges a `develop` o `main` desde la rama documental sin aprobación conjunta.
 
-Proyecto académico de Ingeniería de Datos, 2026.
-
-## Alcance
-
-El proyecto tiene fines académicos y analíticos.
-No pretende predecir resultados deportivos ni establecer
-relaciones causales entre las estadísticas y las victorias.
-
-## Licencia
-
-El código del proyecto se distribuirá bajo la licencia MIT,
-una vez confirmada por ambos autores.
-Los datos conservan las condiciones de su fuente original.
+Licenciatura en Inteligencia Artificial y Ciencia de los Datos. La licencia del código se encuentra en `LICENSE`; los datos conservan las condiciones de su fuente original. La publicación definitiva queda sujeta a revisión conjunta.
