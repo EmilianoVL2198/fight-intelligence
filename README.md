@@ -1,12 +1,12 @@
 # Fight Intelligence — Combat Sports Analytics
 
-Proyecto académico de Fundamentos de Ingeniería de Datos, Universidad de Guadalajara, 2026. Estado: base funcional `9e65633`, ampliación académica `aa930d4`; documentación propuesta para revisión conjunta.
+Proyecto académico de Fundamentos de Ingeniería de Datos, Universidad de Guadalajara, 2026. Estado: cierre técnico certificado en `a9b2b28db56680d07b8445c57b8a0cb592a40453`; documentación en conciliación para aprobación conjunta.
 
 ## Propósito
 
 ¿Qué patrones de rendimiento técnico están asociados con la victoria en los combates de MMA y cómo pueden utilizarse para comparar los perfiles competitivos de los peleadores?
 
-El tablero está orientado a analistas deportivos interesados en explorar resultados históricos, comparar perfiles y evaluar la disponibilidad de estadísticas (usuario objetivo propuesto, pendiente de aprobación conjunta). El alcance es descriptivo: no se realizan predicciones, entrenamiento de modelos ni inferencias causales.
+El tablero está orientado a analistas deportivos y aficionados de MMA interesados en explorar resultados históricos, comparar perfiles y evaluar la disponibilidad de estadísticas. El alcance es descriptivo: no se realizan predicciones, entrenamiento de modelos ni inferencias causales.
 
 ## Fuentes
 
@@ -48,12 +48,12 @@ Cada capa consume los productos de la anterior. SQLite conserva datos y trazabil
 
 ## Instalación en macOS y Linux
 
-Se requiere acceso al repositorio privado, Python 3.12, Git y un editor con soporte Jupyter (por ejemplo, VS Code con extensiones Python y Jupyter). Ejecutar desde la raíz del proyecto. Para reproducir las exportaciones descritas, utilizar `feature/academic-compliance` hasta la integración aprobada.
+Se requiere acceso al repositorio privado, Python 3.12, Git y un editor con soporte Jupyter (por ejemplo, VS Code con extensiones Python y Jupyter). Ejecutar desde la raíz del proyecto. Para reproducir las exportaciones descritas, utilizar la rama publicada `integration/final-certification` como referencia técnica.
 
 ```bash
 git clone https://github.com/EmilianoVL2198/fight-intelligence.git
 cd fight-intelligence
-git switch --track origin/feature/academic-compliance
+git switch --track origin/integration/final-certification
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
@@ -61,7 +61,7 @@ python -m pip check
 python --version
 ```
 
-Si `python3.12` no está disponible con ese nombre, comprobar que `python3` corresponde a Python 3.12 antes de crear el entorno. Si ya existe la rama local, usar `git switch feature/academic-compliance` en lugar de crearla otra vez.
+Si `python3.12` no está disponible con ese nombre, comprobar que `python3` corresponde a Python 3.12 antes de crear el entorno. Si ya existe la rama local, usar `git switch integration/final-certification` en lugar de crearla otra vez.
 
 Las versiones directas declaradas son Pandas 3.1.1, NumPy 2.5.5, PyArrow 26.0.1, DuckDB 2.0.1, Streamlit 1.67.0, Plotly 7.2.0, Kaggle 2.2.5, ipykernel 7.4.0, Pytest 9.2.0 y Ruff 0.17.6. `requirements-lock.txt` registra dependencias adicionales, incluidas algunas específicas de plataforma; no se garantiza que sea instalable sin cambios en todos los sistemas. No modificar las dependencias oficiales sin aprobación conjunta.
 
@@ -163,18 +163,20 @@ python -m Utilidades.academic_compatibility
 | [Calidad](docs/academic_quality.md) | `Transformacion_de_Datos/Reportes/calidad_transformed_{master,fighter}.csv` | 25 y 21 indicadores |
 | [Compatibilidad](docs/academic_compatibility.md) | `Transformacion_de_Datos/Processed/transformed_{master,fighter}.parquet`, `Codes/MODELADO.ipynb` | 3 copias idénticas por SHA-256 |
 
-Las llaves entre llaves en la tabla indican dos nombres de archivo, no un nombre literal. Los alias no son entradas del pipeline; si cambian los originales, revisar y retirar las copias obsoletas antes de regenerarlas. Copiar el notebook no equivale a ejecutarlo. Generar nuevamente MODELADO después de la ejecución final de SERVING. `utils.py` reexporta 13 funciones de calidad sin duplicar implementación.
+Las expresiones entre llaves en la tabla indican dos nombres de archivo, no un nombre literal. Los alias no son entradas del pipeline; si cambian los originales, revisar y retirar las copias obsoletas antes de regenerarlas. Copiar el notebook no equivale a ejecutarlo. La entrega certificada contiene MODELADO idéntico al SERVING ejecutado. `utils.py` reexporta 13 funciones de calidad sin duplicar implementación.
 
 El log EXTRACTED reconstruye las extracciones exitosas persistidas; el log TRANSFORMED describe el manifiesto vigente, no un historial acumulativo. Las bitácoras documentan reglas y efectos esperados, no cambios individuales. No se inventan tiempos ni fallos. Los reemplazos de archivos no son atómicos como conjunto. Consultar [validación académica](docs/academic_validation.md).
 
 ## Pruebas y calidad
 
+Los comandos siguientes permiten repetir la suite y el alcance Ruff de certificación si resulta necesario; no son un requisito para abrir el entregable ya construido.
+
 En un equipo compatible con DuckDB:
 
 ```bash
 python -m pytest -q
-python -m ruff check Utilidades/ streamlit/ tests/
-python -m ruff format --check streamlit/ tests/test_dashboard_*.py
+python -m ruff check Utilidades/academic_*.py Utilidades/utils.py tests/test_academic_*.py scripts/audit_serving.py
+python -m ruff format --check Utilidades/academic_*.py Utilidades/utils.py tests/test_academic_*.py scripts/audit_serving.py
 ```
 
 En el equipo Linux con incompatibilidad DuckDB se ejecutaron tres sesiones explícitas, excluyendo los cuatro módulos `test_serving*.py` y `test_dashboard_provider.py`. No ejecutar la suite completa en ese equipo sin resolver la incompatibilidad. Para las pruebas académicas:
@@ -192,14 +194,14 @@ ruff format --check Utilidades/academic_*.py Utilidades/utils.py tests/test_acad
 | Reproducibilidad A6 | 13/13 productos; 18/18 huellas tras regresión |
 | Portabilidad previa, `e53b84e` | 446 pruebas aprobadas en 13.16 s; evidencia de terminal de Emi |
 
-La suite completa posterior a A5 está pendiente. 466 es una expectativa, no un resultado. La equivalencia lógica histórica de TRANSFORMED entre macOS y Linux excluye `row_hash` y no implica igualdad binaria. No se garantiza Ruff global sin ejecución final.
+La certificación final del commit `a9b2b28db56680d07b8445c57b8a0cb592a40453` registra 466 pruebas aprobadas en 13.20 s, 63/63 comprobaciones SERVING y 13/13 productos académicos reproducibles. La equivalencia lógica histórica de TRANSFORMED entre macOS y Linux excluye `row_hash` y no implica igualdad binaria. Ruff final aprobó el alcance de 12 archivos; no se afirma cobertura global.
 
 ## Limitaciones y entrega
 
 - El análisis es histórico y descriptivo; no establece causalidad ni predice ganadores.
 - Hay combates sin estadísticas y categorías originales sin clasificación definitiva. Los denominadores inválidos no deben interpretarse como métricas cero.
-- DuckDB 2.0.1 produjo una instrucción ilegal en Linux Mint sobre Intel Core i5-3210M. La causa exacta no está confirmada. Se prioriza validar SERVING en el equipo compatible de Emiliano; no se ha aprobado un cambio de versión.
-- Los alias y exportaciones académicas están validados localmente; queda acordar su aceptación, la separación RAW/EXTRACTED y el modelo dimensional compartido. Consultar [auditoría de cumplimiento](docs/final_audit.md) para las acciones pendientes.
+- DuckDB 2.0.1 produjo una instrucción ilegal en Linux Mint sobre Intel Core i5-3210M. La causa exacta no está confirmada. SERVING se certificó posteriormente en el equipo compatible de Emiliano; no se ha aprobado un cambio de versión.
+- Los alias y exportaciones académicas están certificados; queda acordar su aceptación, la separación RAW/EXTRACTED y el modelo dimensional compartido. Consultar [auditoría de cumplimiento](docs/final_audit.md) para las acciones pendientes.
 - El ZIP académico debe incluir los productos generados, notebooks ejecutados, aplicación portable y reporte PDF. Un `git archive` no constituye por sí solo la entrega. No incorporar esos productos a Git mediante `git add -f`.
 
 ## Colaboración y autores
@@ -210,3 +212,7 @@ La suite completa posterior a A5 está pendiente. 466 es una expectativa, no un 
 Integración, validación cruzada y aprobación académica son actividades conjuntas. Consultar [CONTRIBUTING.md](CONTRIBUTING.md). No realizar merges a `develop` o `main` desde la rama documental sin aprobación conjunta.
 
 Licenciatura en Inteligencia Artificial y Ciencia de los Datos. La licencia del código se encuentra en `LICENSE`; los datos conservan las condiciones de su fuente original. La publicación definitiva queda sujeta a revisión conjunta.
+
+## Certificación final
+
+Se verificaron seis notebooks (67 celdas, 33.711 s), siete vistas, 206 archivos del inventario provisional y 80 del inventario de evidencias (sin contar el propio inventario). La base autónoma coincide con SERVING. Las diez capturas fueron comunicadas como revisadas; el registro automático conserva revisión manual pendiente. CSS/SVG sustituyen el banner PNG externo. No se realizó una segunda reconstrucción integral desde CSV. Pendientes: aprobación conjunta de diferencias de rúbrica y PDF, verificación de licencia y versión de la descarga, limpieza e inventario del ZIP oficial. El PDF de revisión ya fue inspeccionado; no se requiere repetir la certificación si se conserva la identidad técnica.

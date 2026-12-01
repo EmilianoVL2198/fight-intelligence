@@ -1,0 +1,30 @@
+\section{Aplicación analítica}
+\figurapendiente{05_dashboard.pdf}{Arquitectura del tablero.}
+La aplicación utiliza Streamlit y Plotly. El modo SERVING consulta las vistas oficiales de DuckDB en solo lectura mediante un proveedor que ejecuta las consultas en un subproceso. DEMO utiliza datos sintéticos y se identifica explícitamente; no se sustituye silenciosamente una consulta fallida por datos de demostración.
+
+\begin{longtable}{p{.30\linewidth}p{.60\linewidth}}
+\rowcolor{gray!15} Sección & Pregunta que permite explorar \\\hline
+Overview & ¿Cómo se distribuyen los combates, métodos de victoria y categorías dentro de la selección? \\
+Fighter Explorer & ¿Qué resultados e indicadores caracterizan a un peleador y su historial? \\
+Fighter Comparison & ¿En qué difieren dos perfiles bajo el mismo alcance de comparación? \\
+Rankings & ¿Qué perfiles destacan en una métrica bajo criterios mínimos de participación? \\
+Events and Divisions & ¿Cómo se distribuye la actividad por evento y categoría original? \\
+Data Quality & ¿Qué cobertura estadística y problemas de calidad presenta el conjunto? \\\hline
+\end{longtable}
+
+Los rankings son ordenamientos descriptivos, no clasificaciones deportivas oficiales. Las fechas filtran los historiales cuando corresponde, sin recalcular indebidamente las tasas globales. Las métricas ausentes se muestran como no disponibles. Los totales globales se distinguen de los conteos filtrados.
+
+La versión Octagon Pro incorpora presentación visual refinada. En Overview, la actividad mensual muestra la distribución temporal; los gráficos de resultados y cobertura distinguen desenlaces y disponibilidad estadística; las barras de categorías y métodos muestran frecuencias. En Fighter Comparison, las barras comparan porcentajes y el radar aparece cuando existen al menos tres porcentajes compartidos válidos; no representa una puntuación compuesta.
+La interfaz Octagon Pro utiliza CSS y SVG integrados para el encabezado, identidad y componentes visuales, en lugar de depender de un banner PNG externo. Plotly genera las gráficas interactivas. Las capturas PNG se incluyen como evidencia del reporte; no son recursos necesarios para ejecutar la aplicación. Esta diferencia de presentación debe aceptarse en la revisión académica.
+
+La instalación autónoma certificada obtuvo HTTP 200 y leyó las siete vistas con el proveedor. La copia local de la base coincide con la original de SERVING. El registro automatizado mantiene la revisión manual como pendiente; el equipo comunicó posteriormente la revisión de diez capturas, cuyo contenido se incorpora a continuación.
+\figurapendiente{01_overview.png}{Panorama histórico: 11441 combates, 4581 perfiles y 11109 combates con estadísticas.}
+\figurapendiente{02_victory_methods.png}{Frecuencias por método de victoria; permite comparar desenlaces, no eficacia causal.}
+\figurapendiente{03_fighter_profile.png}{Perfil de Stephen Thompson: 12 victorias, 9 derrotas y 1 empate en el alcance mostrado.}
+\figurapendiente{04_fighter_comparison.png}{Comparación en peso wélter: Thompson 54.5 por ciento y Pettis 75.0 por ciento de victorias en la selección.}
+\figurapendiente{05_rankings.png}{Ranking descriptivo por precisión de golpeo, condicionado por los filtros de participación.}
+\figurapendiente{06_events.png}{Índice de eventos y resultados; distingue el total histórico del periodo seleccionado.}
+\figurapendiente{07_divisions.png}{Frecuencias de las quince categorías originales más representadas.}
+\figurapendiente{08_data_quality.png}{Cobertura estadística y participación de peleadores.}
+\figurapendiente{09_integrity.png}{Seis comprobaciones del consumidor; no equivalen a las 63 de la auditoría SERVING.}
+\figurapendiente{10_demo.png}{Modo DEMO sintético, separado de los resultados académicos.}

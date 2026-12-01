@@ -1,0 +1,41 @@
+erDiagram
+ DIM_DATE ||--o{ DIM_EVENT : event_date
+ DIM_DATE ||--o{ FACT_FIGHT : event_date
+ DIM_EVENT ||--o{ FACT_FIGHT : event_id
+ DIM_WEIGHT_CLASS ||--o{ FACT_FIGHT : weight_class
+ DIM_FIGHTER ||--o{ FACT_FIGHT : r_fighter_id
+ DIM_FIGHTER ||--o{ FACT_FIGHT : b_fighter_id
+ DIM_FIGHTER |o--o{ FACT_FIGHT : winner_id
+ FACT_FIGHT ||--o{ FACT_FIGHTER_PERFORMANCE : fight_id
+ DIM_FIGHTER ||--o{ FACT_FIGHTER_PERFORMANCE : fighter_id
+ DIM_FIGHTER ||--o{ FACT_FIGHTER_PERFORMANCE : opponent_id
+ DIM_DATE {
+  DATE event_date PK
+ }
+ DIM_EVENT {
+  VARCHAR event_id PK
+  DATE event_date FK
+ }
+ DIM_WEIGHT_CLASS {
+  VARCHAR weight_class PK
+ }
+ DIM_FIGHTER {
+  VARCHAR fighter_id PK
+ }
+ FACT_FIGHT {
+  VARCHAR fight_id PK
+  VARCHAR event_id FK
+  DATE event_date FK
+  VARCHAR weight_class FK
+  VARCHAR r_fighter_id FK
+  VARCHAR b_fighter_id FK
+  VARCHAR winner_id FK
+ }
+ FACT_FIGHTER_PERFORMANCE {
+  VARCHAR fight_id PK, FK
+  VARCHAR fighter_id PK, FK
+  VARCHAR opponent_id FK
+ }
+ SERVING_METADATA {
+  VARCHAR dataset PK
+ }

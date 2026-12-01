@@ -20,7 +20,7 @@ Base funcional `9e65633`; implementación `aa930d4`. Linux Mint, Python 3.12.3, 
 
 Las columnas nuevas modifican el denominador. La completitud compartida no demuestra igualdad de valores individuales. Se conservaron las claves y 16,022 referencias row_hash; no se recalculan hashes de valores transformados. MASTER: 332 combates con estadísticas en cero, 11,109 disponibles, 0 duraciones sin resolver; FIGHTER: 754 perfiles con estadísticas de carrera en cero. Fuente: A2/02_transformacion.txt y A4/01_diagnostico_calidad.txt, A4/06_contenido_calidad.txt.
 
-## Regresión local
+## Regresión local histórica (A6)
 
 | Sesión | Pruebas | Tiempo | Archivo |
 |---|---:|---:|---|
@@ -31,14 +31,14 @@ Las columnas nuevas modifican el denominador. La completitud compartida no demue
 
 Tres sesiones independientes, cero fallos y cero omisiones dentro de las sesiones. Ruff: 11 archivos académicos correctos. A6/07_reproducibilidad_integral.txt confirma 13 huellas; A6/14_integridad_post_regresion.txt confirma 18 (13 productos y 5 originales). A6/09_exclusiones_git.txt confirma 13 exclusiones. No se verificaron nuevamente CSV y RAW mediante hashes en A6.
 
-No se ejecutaron test_serving.py, test_serving_analytics.py, test_serving_draft.py, test_serving_persistence.py ni test_dashboard_provider.py por precaución ante SIGILL de DuckDB 2.0.1 en el equipo Linux. Causa exacta no demostrada. La terminal externa `terminal/portabilidad_446.txt` respalda 446 pruebas previas (13.16 s), Ruff, instalación autónoma y pip check; no certifica la suite posterior a A5. 466 es una expectativa condicionada, no un resultado ni cobertura de código.
+No se ejecutaron test_serving.py, test_serving_analytics.py, test_serving_draft.py, test_serving_persistence.py ni test_dashboard_provider.py por precaución ante SIGILL de DuckDB 2.0.1 en el equipo Linux. Causa exacta no demostrada. La terminal externa `terminal/portabilidad_446.txt` respalda 446 pruebas previas (13.16 s), Ruff, instalación autónoma y pip check; no certifica la suite posterior a A5. En A6, 466 era una expectativa condicionada; la ejecución integrada posterior confirmó ese total. El número de pruebas no mide cobertura de código.
 
-## Pendientes de integración
+## Certificación integrada posterior
 
-- Aprobación de alias, fachada utils y separación de bases RAW/EXTRACTED; justificar dimensiones compartidas.
-- Validación completa en equipo compatible, evidencia final de SERVING y capturas Octagon Pro.
-- Ejecutar y revisar notebooks, regenerar MODELADO, comprobar DB portable y paquete académico.
-- Actualizar diagramas y reporte LaTeX en coordinación con la rama documental; no compilar ni publicar todavía.
-- Revisar fuente/licencia, datos de portada y conclusiones. No incorporar credenciales ni entornos virtuales.
+Commit `a9b2b28db56680d07b8445c57b8a0cb592a40453`: 466 pruebas aprobadas en 13.20 s (terminal final), 63/63 SERVING, 134 comparaciones, 13/13 productos reproducibles, 6 notebooks y 67 celdas en 33.711 s. Los 422 locales y 446 previos son históricos. Inventarios verificados: 206/206 y 80/80. Se realizó una reconstrucción aislada desde CSV; no se realizó una segunda reconstrucción integral desde cero. La reproducibilidad binaria de los 13 productos corresponde a los mismos insumos. Los inventarios citados pertenecen a los paquetes provisionales, no al ZIP oficial.
 
-La rama `feature/final-validation` fue detectada durante fetch, pero sus cambios no se han revisado. Este documento no autoriza merges ni certifica cumplimiento definitivo.
+## Cierre y limitaciones vigentes
+
+La suite integrada registró cero fallos y cero omisiones; Ruff check y format aprobaron 12 archivos del alcance acordado. Se verificaron siete vistas, siete restricciones PK y diez FK sin huérfanos, y la copia autónoma de SERVING. Las diez capturas se revisaron manualmente; el JSON automático conserva `manual_ui: pending`. Los avisos TCP de Jupyter no impidieron la ejecución. La discrepancia histórica de hashes RAW y las mejoras menores de A2 (cierre explícito de conexión, JSON estricto y prueba integral con Parquet real) se conservan como observaciones, no como correcciones implementadas.
+
+Quedan pendientes la verificación de fuente/licencia y versión descargada, la aceptación conjunta de las diferencias de rúbrica (alias, fachada, bases separadas, dimensiones compartidas y CSS/SVG), la aprobación del PDF y el inventario oficial. No se autorizan cambios funcionales ni merges compartidos mediante este documento.
