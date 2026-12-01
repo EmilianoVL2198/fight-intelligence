@@ -8,3 +8,9 @@ flowchart TD
  G --> H["SERVING · build_serving"]
  H --> I["serving.db · dimensiones, hechos y siete vistas"]
  I --> J["PRESENTATION · Streamlit / Plotly"]
+
+ E --> X["CDC JSON y log JSONL"]
+ G --> Y["Linaje JSON, log, bitácoras y calidad CSV"]
+ G --> Z["Copias transformed_master / fighter.parquet"]
+ I --> P["streamlit/serving.db · copia portable"]
+ P --> J

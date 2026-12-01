@@ -12,3 +12,6 @@ flowchart TD
  J --> K["os.replace: Parquet y manifiesto al final"]
  K --> L["Processed: tres archivos publicados"]
  K -. "Excepción controlada" .-> M["Restaurar archivos reemplazados"]
+
+ L --> X["academic_lineage / bitacora / quality"]
+ L --> Y["academic_compatibility · copias Parquet"]

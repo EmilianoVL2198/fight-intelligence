@@ -1,3 +1,24 @@
 \section{Aplicación analítica}
 \figurapendiente{05_dashboard.pdf}{Arquitectura del tablero.}
-\pendiente{incorporar capturas finales de Octagon Pro y explicar qué pregunta responde cada gráfica}
+La aplicación utiliza Streamlit y Plotly. El modo SERVING consulta las vistas oficiales de DuckDB en solo lectura mediante un proveedor que ejecuta las consultas en un subproceso. DEMO utiliza datos sintéticos y se identifica explícitamente; no se sustituye silenciosamente una consulta fallida por datos de demostración.
+
+\begin{longtable}{p{.30\linewidth}p{.60\linewidth}}
+\rowcolor{gray!15} Sección & Pregunta que permite explorar \\\hline
+Overview & ¿Cómo se distribuyen los combates, métodos de victoria y categorías dentro de la selección? \\
+Fighter Explorer & ¿Qué resultados e indicadores caracterizan a un peleador y su historial? \\
+Fighter Comparison & ¿En qué difieren dos perfiles bajo el mismo alcance de comparación? \\
+Rankings & ¿Qué perfiles destacan en una métrica bajo criterios mínimos de participación? \\
+Events and Divisions & ¿Cómo se distribuye la actividad por evento y categoría original? \\
+Data Quality & ¿Qué cobertura estadística y problemas de calidad presenta el conjunto? \\\hline
+\end{longtable}
+
+Los rankings son ordenamientos descriptivos, no clasificaciones deportivas oficiales. Las fechas filtran los historiales cuando corresponde, sin recalcular indebidamente las tasas globales. Las métricas ausentes se muestran como no disponibles. Los totales globales se distinguen de los conteos filtrados.
+
+La versión Octagon Pro incorpora presentación visual refinada. En Overview, la actividad mensual muestra la distribución temporal; los gráficos de resultados y cobertura distinguen desenlaces y disponibilidad estadística; las barras de categorías y métodos muestran frecuencias. En Fighter Comparison, las barras comparan porcentajes y el radar aparece cuando existen al menos tres porcentajes compartidos válidos; no representa una puntuación compuesta.
+La evidencia previa de portabilidad registra instalación independiente, \texttt{pip check} y arranque. La validación de la copia definitiva de la base sigue pendiente.
+\figurapendiente{overview.png}{Overview: actividad, resultados y cobertura.}
+\figurapendiente{fighter_explorer.png}{Fighter Explorer: perfil e historial.}
+\figurapendiente{fighter_comparison.png}{Fighter Comparison: comparación de indicadores.}
+\figurapendiente{rankings.png}{Rankings: ordenamiento descriptivo.}
+\figurapendiente{events_divisions.png}{Events and Divisions: actividad por evento y categoría.}
+\figurapendiente{data_quality.png}{Data Quality: cobertura y consistencia.}\pendiente{contrastar las capturas y sus interpretaciones con la ejecución final en SERVING.}

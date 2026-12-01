@@ -1,0 +1,32 @@
+digraph G {
+graph [rankdir=TB,bgcolor="white",pad=.15,nodesep=.22,ranksep=.28];
+node [shape=box,style="rounded,filled",fillcolor="#eef2f6",fontname="DejaVu Sans",fontsize=10];
+edge [fontname="DejaVu Sans",fontsize=9,color="#475569"];
+A [label="Parquet y manifiesto"];
+B [label="read_sources · verificar entradas"];
+A -> B [label=""];
+C [label="build_dimensions / build_facts"];
+B -> C [label=""];
+D [label="validate_model y serving_metadata"];
+C -> D [label=""];
+E [label="candidate.db temporal · DDL e INSERT BY\nNAME"];
+D -> E [label=""];
+F [label="create_analytics_views y CHECKPOINT"];
+E -> F [label=""];
+G [label="Reabrir candidato en solo lectura"];
+F -> G [label=""];
+H [label="validate_persisted / validate_views /\ncontrol_pct"];
+G -> H [label=""];
+I [label="Verificar WAL y fuentes sin cambios"];
+H -> I [label=""];
+J [label="Validaciones aprobadas?"];
+I -> J [label=""];
+K [label="os.replace · serving.db"];
+J -> K [label="Sí"];
+L [label="No publicar; conservar destino anterior"];
+J -> L [label="No"];
+H -> L [label="Excepción"];
+B -> L [label="Excepción"];
+P [label="Copia portable streamlit/serving.db"];
+K -> P [label=""];
+}

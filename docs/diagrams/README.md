@@ -1,24 +1,8 @@
-# Diagramas técnicos de Fight Intelligence
+# Diagramas técnicos
 
-Base revisada: `1af5d52155f6233e4d4d8b8c17a4b35c054dcd6e`. Diagramas de la implementación anterior a Octagon Pro; revisar tras integración final.
+Fuentes Mermaid y DOT editables. Los PDF vectoriales correspondientes están en `docs/report/figures/`. Revisar contra la integración definitiva.
 
-| Figura | Fuente principal | Alcance |
-|---|---|---|
-| 01 Pipeline | `Utilidades/config.py`, orquestadores | Flujo y productos reales; reúne arquitectura y flujo para evitar redundancia. |
-| 02 Modelo dimensional | `docs/serving_schema.sql` | PK/FK reales, atributos no clave omitidos. Dos hechos: combate y participación. La cardinalidad física permite cero o más participaciones; la validación exige dos por combate. Winner nullable. Metadata independiente. |
-| 03 CDC | `Utilidades/extraction.py`, `Utilidades/cdc.py` | Transacción conjunta de ambos datasets; historial efectivo sin UNCHANGED. |
-| 04 Transformación | `Utilidades/transformation.py` | Publicación secuencial con restauración ante excepciones controladas, no atomicidad global ante caída del proceso. |
-| 05 Dashboard | `streamlit/app.py`, `streamlit/data_access/` | Proveedores y navegación, no diseño visual. |
-| 06 SERVING | `Utilidades/serving.py` | Candidato validado antes de reemplazar destino; no garantiza recuperación ante cualquier fallo del sistema. |
-
-Las siete vistas son `vw_fight_overview`, `vw_fighter_performance`, `vw_fighter_summary`, `vw_fighter_division_summary`, `vw_event_summary`, `vw_weight_class_summary` y `vw_data_quality`.
-
-Los archivos de exportación académica pendientes no se representan como productos existentes. No se ejecutó el pipeline para crear estas figuras.
-
-## Vista previa
-
-### 01 pipeline
-
+## 01_pipeline
 ```mermaid
 flowchart TD
  A["master.csv / fighter.csv"] --> B["RAW · run_ingestion"]
@@ -30,10 +14,15 @@ flowchart TD
  G --> H["SERVING · build_serving"]
  H --> I["serving.db · dimensiones, hechos y siete vistas"]
  I --> J["PRESENTATION · Streamlit / Plotly"]
+
+ E --> X["CDC JSON y log JSONL"]
+ G --> Y["Linaje JSON, log, bitácoras y calidad CSV"]
+ G --> Z["Copias transformed_master / fighter.parquet"]
+ I --> P["streamlit/serving.db · copia portable"]
+ P --> J
 ```
 
-### 02 modelo dimensional
-
+## 02_modelo_dimensional
 ```mermaid
 erDiagram
  DIM_DATE ||--o{ DIM_EVENT : event_date
@@ -78,8 +67,7 @@ erDiagram
  }
 ```
 
-### 03 extraccion cdc
-
+## 03_extraccion_cdc
 ```mermaid
 flowchart TD
  A["RAW: lectura de ambos datasets y metadatos"] --> B["BEGIN IMMEDIATE en EXTRACTED"]
@@ -95,10 +83,11 @@ flowchart TD
  C -. "Eliminación total no autorizada" .-> K
  D -. "Error de integridad" .-> K
  H -. "Excepción" .-> K
+
+ J --> X["academic_exports · CDC JSON y log JSONL"]
 ```
 
-### 04 transformacion
-
+## 04_transformacion
 ```mermaid
 flowchart TD
  A["extracted.db · snapshots y metadatos"] --> B["read_extracted"]
@@ -114,10 +103,12 @@ flowchart TD
  J --> K["os.replace: Parquet y manifiesto al final"]
  K --> L["Processed: tres archivos publicados"]
  K -. "Excepción controlada" .-> M["Restaurar archivos reemplazados"]
+
+ L --> X["academic_lineage / bitacora / quality"]
+ L --> Y["academic_compatibility · copias Parquet"]
 ```
 
-### 05 dashboard
-
+## 05_dashboard
 ```mermaid
 flowchart TD
  A["app.py · navigation"] --> B{"Modo explícito"}
@@ -133,10 +124,11 @@ flowchart TD
  I --> K["Streamlit y Plotly"]
  J --> K
  D -. "Error de lectura" .-> L["Mensaje de error; sin fallback automático"]
+
+ P["streamlit/serving.db · prioridad local"] --> D
 ```
 
-### 06 publicacion serving
-
+## 06_publicacion_serving
 ```mermaid
 flowchart TD
  A["Parquet y manifiesto"] --> B["read_sources · verificar entradas"]
@@ -152,17 +144,6 @@ flowchart TD
  J -->|No| L["No publicar; conservar destino anterior"]
  H -. "Excepción" .-> L
  B -. "Excepción" .-> L
+
+ K --> P["Copia portable streamlit/serving.db"]
 ```
-
-## Exportación para Overleaf (propuesta)
-
-Con Mermaid CLI instalado en un entorno externo al proyecto, desde la raíz:
-
-```bash
-mkdir -p /tmp/fi-diagramas
-for f in docs/diagrams/*.mmd; do
-    mmdc -i "$f" -o "/tmp/fi-diagramas/$(basename "$f" .mmd).pdf" -b white
-done
-```
-
-Revisar legibilidad y recortes antes de copiar las figuras seleccionadas a `docs/reporte/figuras/`. No se ha ejecutado esta exportación ni se ha compilado LaTeX. Los diagramas fuente no requieren dependencias nuevas del pipeline. En GitHub, abrir este README para ver los bloques Mermaid.
