@@ -1,0 +1,14 @@
+flowchart TD
+ A["Parquet y manifiesto"] --> B["read_sources · verificar entradas"]
+ B --> C["build_dimensions / build_facts"]
+ C --> D["validate_model y serving_metadata"]
+ D --> E["candidate.db temporal · DDL e INSERT BY NAME"]
+ E --> F["create_analytics_views y CHECKPOINT"]
+ F --> G["Reabrir candidato en solo lectura"]
+ G --> H["validate_persisted / validate_views / control_pct"]
+ H --> I["Verificar WAL y fuentes sin cambios"]
+ I --> J{"Validaciones aprobadas?"}
+ J -->|Sí| K["os.replace · serving.db"]
+ J -->|No| L["No publicar; conservar destino anterior"]
+ H -. "Excepción" .-> L
+ B -. "Excepción" .-> L

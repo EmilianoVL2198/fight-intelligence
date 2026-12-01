@@ -1,0 +1,14 @@
+flowchart TD
+ A["RAW: lectura de ambos datasets y metadatos"] --> B["BEGIN IMMEDIATE en EXTRACTED"]
+ B --> C["Por dataset: snapshot anterior y clave natural"]
+ C --> D["add_row_hashes: SHA-256; verificar hashes anteriores"]
+ D --> E["detect_changes y validate_change_set"]
+ E --> F["INSERT / UPDATE / DELETE / UNCHANGED"]
+ F --> G["register_extraction y persist_cdc_changes"]
+ G --> H["apply_snapshot_changes y validate_snapshot"]
+ H --> I{"Ambos datasets e integridad FK válidos?"}
+ I -->|Sí| J["COMMIT: extracted.db"]
+ I -->|No| K["ROLLBACK de la transacción"]
+ C -. "Eliminación total no autorizada" .-> K
+ D -. "Error de integridad" .-> K
+ H -. "Excepción" .-> K

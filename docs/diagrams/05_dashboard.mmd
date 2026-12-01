@@ -1,0 +1,14 @@
+flowchart TD
+ A["app.py · navigation"] --> B{"Modo explícito"}
+ B -->|DEMO| C["DemoProvider · datos sintéticos"]
+ B -->|SERVING| D["DuckDBProvider · subprocess"]
+ E["Modelado_de_Datos/serving.db"] -->|Solo lectura| D
+ D --> F["Arrow IPC · validación de columnas y tipos"]
+ C --> G["DataProvider.read · whitelist y validate_frame"]
+ F --> G
+ G --> H["DataFrame independiente"]
+ H --> I["Overview / Fighter Explorer / Fighter Comparison"]
+ H --> J["Rankings / Events & Divisions / Data Quality"]
+ I --> K["Streamlit y Plotly"]
+ J --> K
+ D -. "Error de lectura" .-> L["Mensaje de error; sin fallback automático"]
