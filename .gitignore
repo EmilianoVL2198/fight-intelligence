@@ -65,3 +65,8 @@ htmlcov/
 /Extraccion_de_Datos/Logs/cdc_master.json
 /Extraccion_de_Datos/Logs/cdc_fighter.json
 /Extraccion_de_Datos/Logs/extraccion_log.jsonl
+
+# Exportaciones académicas generadas (TRANSFORMED)
+/Transformacion_de_Datos/Logs/lineage_transformed_master.json
+/Transformacion_de_Datos/Logs/lineage_transformed_fighter.json
+/Transformacion_de_Datos/Logs/transformacion_log.jsonl
