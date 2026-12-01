@@ -4,6 +4,7 @@ import pandas as pd
 from components.charts import BLUE, GRAY, GREEN, RED, count_chart, donut_chart
 from components.filters import filter_fights
 from components.metrics import fight_counts
+from components.octagon import archive_hero, section_label
 from components.presentation import polish_chart
 
 import streamlit as st
@@ -15,14 +16,15 @@ def _chart(title, series, figure):
         if series.empty:
             st.info("No observations.")
         else:
-            polish_chart(figure, use_container_width=True)
+            polish_chart(figure, width="stretch")
 
 
 def render(provider):
     st.header("Overview")
     fights = provider.read("vw_fight_overview")
     quality = provider.read("vw_data_quality").iloc[0]
-    st.caption("Global snapshot — unaffected by filters")
+    archive_hero(fights)
+    section_label("01", "GLOBAL SNAPSHOT", "Unaffected by filters")
     for col, label, key, accent in zip(
         st.columns(3),
         ("Total fights", "Catalog fighters", "Fights with stats"),
@@ -39,6 +41,7 @@ def render(provider):
     if fights.empty:
         st.info("No fights available.")
         return
+    section_label("02", "EXPLORE THE ARCHIVE", "Date and weight class")
     dates = pd.to_datetime(fights["event_date"])
     first, last = dates.min().date(), dates.max().date()
     selected = st.date_input(
@@ -50,6 +53,7 @@ def render(provider):
         st.info("Select both dates.")
         return
     filtered = filter_fights(fights, *selected, chosen)
+    section_label("03", "FIGHT INTELLIGENCE", "Filtered snapshot")
     st.subheader("Filtered fights")
     counts = fight_counts(filtered)
     for col, (label, value) in zip(st.columns(4), counts.items(), strict=True):

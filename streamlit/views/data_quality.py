@@ -2,6 +2,7 @@
 
 import pandas as pd
 from components.charts import BLUE, GRAY, GREEN, donut_chart
+from components.octagon import section_label
 from components.presentation import display_table, polish_chart
 from components.quality_metrics import (
     classification_counts,
@@ -48,12 +49,14 @@ def render(provider):
         ("Unresolved durations", "duration_unresolved_fights"),
         ("Fighters with zero career statistics", "fighters_all_career_stats_zero"),
     ]
+    section_label("01", "DATA TELEMETRY", "Global snapshot")
     for start in range(0, len(metrics), 4):
         for col, (label, field) in zip(
             st.columns(4), metrics[start : start + 4], strict=True
         ):
             with col.container(border=True):
                 st.metric(label, f"{int(row[field]):,}")
+    section_label("02", "COVERAGE ANALYSIS", "Availability and participation")
     left, right = st.columns(2)
     with left.container(border=True):
         _coverage(
@@ -71,6 +74,7 @@ def render(provider):
             ("Participating", "No participation"),
             BLUE,
         )
+    section_label("03", "CLASSIFICATION AUDIT", "Fight-weighted counts")
     st.subheader("Weight-class classification")
     counts = classification_counts(weights)
     counts.index = counts.index.fillna("Missing status")
@@ -88,8 +92,14 @@ def render(provider):
         )
         display_table(counts.rename("Fights").reset_index(), hide_index=True)
     st.caption("Classification counts are weighted by fights, not by number of labels.")
+    section_label("04", "INTEGRITY CHECKPOINT", "Consumer consistency")
     st.subheader("Quality checks")
     checks = consistency_checks(row, fights, weights)
+    passed = sum(bool(value) for value in checks.values())
+    if all(checks.values()):
+        st.success(f"{passed}/{len(checks)} consumer checks passed")
+    else:
+        st.warning(f"{passed}/{len(checks)} consumer checks passed")
     display_table(
         pd.DataFrame(
             {
@@ -102,6 +112,7 @@ def render(provider):
     if not all(checks.values()):
         st.warning("View counts disagree. Review the SERVING snapshot.")
     st.caption("These are consumer consistency checks, not a full pipeline audit.")
+    section_label("05", "EXCEPTION INSPECTOR", "Fight-level evidence")
     st.subheader("Inspect fight records")
     issue = st.selectbox(
         "Quality issue",

@@ -50,6 +50,8 @@ def display_table(frame, **kwargs):
     table = format_table(frame)
     if "Status" in table and table["Status"].isin(["PASS", "FAIL"]).all():
         table = table.style.map(status_color, subset=["Status"])
+    if "use_container_width" in kwargs:
+        kwargs["width"] = "stretch" if kwargs.pop("use_container_width") else "content"
     return st.dataframe(table, **kwargs)
 
 
@@ -57,7 +59,7 @@ def polish_chart(fig, **kwargs):
     import streamlit as st
 
     fig.update_layout(
-        paper_bgcolor="#161D27", plot_bgcolor="#161D27", font_color="#F8FAFC"
+        paper_bgcolor="#16181D", plot_bgcolor="#16181D", font_color="#F4F4F5"
     )
     bars = [
         trace for trace in fig.data if trace.type == "bar" and trace.orientation == "h"
@@ -80,16 +82,18 @@ def polish_chart(fig, **kwargs):
                         xanchor="left",
                         xshift=5,
                     )
+    if "use_container_width" in kwargs:
+        kwargs["width"] = "stretch" if kwargs.pop("use_container_width") else "content"
+    fig.update_layout(font_family="Arial, sans-serif", hoverlabel_bgcolor="#242830")
+    fig.update_xaxes(gridcolor="#30343C", zerolinecolor="#30343C")
+    fig.update_yaxes(gridcolor="#30343C", zerolinecolor="#30343C")
     return st.plotly_chart(fig, **kwargs)
 
 
 def apply_style():
+    from pathlib import Path
+
     import streamlit as st
 
-    st.markdown(
-        """<style>
-        [data-testid="stMetricLabel"] {height: auto !important; min-height: 2.6em;}
-        [data-testid="stMetricLabel"] p {white-space: normal !important; overflow: visible !important; text-overflow: clip !important;}
-        </style>""",
-        unsafe_allow_html=True,
-    )
+    css = (Path(__file__).parent / "octagon.css").read_text(encoding="utf-8")
+    st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
