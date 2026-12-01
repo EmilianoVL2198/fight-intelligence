@@ -36,3 +36,10 @@ def test_coverage_donut():
 def test_empty_count_chart():
     fig = count_chart(pd.Series(dtype="int64"), "Method", horizontal=True)
     assert len(fig.data[0].x) == 0
+
+
+def test_dense_month_axis_preserves_all_counts():
+    series = pd.Series(range(1, 37), index=pd.date_range("2020-01-01", periods=36, freq="MS").strftime("%Y-%m"))
+    fig = count_chart(series, "Month")
+    assert list(fig.data[0].y) == list(series)
+    assert len(fig.layout.xaxis.tickvals) <= 12

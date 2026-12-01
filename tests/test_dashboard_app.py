@@ -23,6 +23,7 @@ def test_navigation():
 
 def test_empty_filter():
     app = AppTest.from_file(str(APP)).run(timeout=30)
+    app.checkbox[0].uncheck().run(timeout=30)
     app.multiselect[0].set_value([]).run(timeout=30)
     assert not app.exception
     assert not app.error

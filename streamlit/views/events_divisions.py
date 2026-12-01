@@ -24,6 +24,8 @@ def _details(frame):
         "fight_stats_available",
     ]
     table = frame[columns].copy()
+    table["Winner"] = frame["winner_name"]
+    table = table.drop(columns=["r_fighter_id", "b_fighter_id", "winner_id"])
     table["event_date"] = pd.to_datetime(table["event_date"]).dt.strftime("%Y-%m-%d")
     display_table(table, hide_index=True)
 
@@ -60,7 +62,7 @@ def render(provider):
                     "event_date", ascending=False
                 )
                 section_label("02", "EVENT INDEX", f"{len(filtered):,} matching events")
-                display_table(filtered, hide_index=True)
+                display_table(filtered.drop(columns="event_id"), hide_index=True)
                 if filtered.empty:
                     st.info("No events match the selected dates.")
                 else:

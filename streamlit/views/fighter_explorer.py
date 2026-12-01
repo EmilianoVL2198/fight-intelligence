@@ -42,7 +42,7 @@ def render(provider):
         return
     row = selected.iloc[0]
     fighter_card(row)
-    section_label("01", "TECHNICAL PERFORMANCE", "Official summary")
+    section_label("01", "TECHNICAL PERFORMANCE", "Historical summary")
     cols = st.columns(3)
     for col, key in zip(cols, ("sig_str_accuracy_pct", "td_accuracy_pct", "finish_win_pct"), strict=True):
         value = display_value(row[key])
@@ -81,7 +81,6 @@ def render(provider):
             history.sort_values("event_date", ascending=False)[
                 [
                     "event_date",
-                    "opponent_id",
                     "opponent_name",
                     "outcome",
                     "method",

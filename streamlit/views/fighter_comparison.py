@@ -78,7 +78,10 @@ def render(provider):
             values = [float(row[k]) for k in radar_fields]
             radar.add_scatterpolar(
                 r=[*values, values[0]], theta=[*axes, axes[0]], name=name,
-                fill="toself", opacity=0.65, line_color=color,
+                fill="toself", line_color=color,
+                fillcolor="rgba(255,69,96,0.16)" if name == "Red corner"
+                else "rgba(89,149,255,0.16)",
+                line_width=3,
             )
         radar.update_layout(
             polar={"bgcolor": "#16181D", "radialaxis": {"range": [0, 100]}},
@@ -117,7 +120,7 @@ def render(provider):
                     "event_name",
                     "weight_class",
                     "result_status",
-                    "winner_id",
+                    "winner_name",
                     "method",
                 ]
             ],

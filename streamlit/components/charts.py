@@ -42,6 +42,10 @@ def count_chart(series, label, *, horizontal=False, color=RED):
         fig.update_xaxes(type="category", title=label)
         fig.update_yaxes(dtick=step, rangemode="tozero", title="Fights")
         fig.update_traces(width=0.55)
+        if len(labels) > 12:
+            stride = (len(labels) + 11) // 12
+            fig.update_xaxes(tickmode="array", tickvals=labels[::stride], tickangle=0)
+            fig.update_traces(textposition="none")
     return _style(fig, max(300, 30 * len(labels) + 80) if horizontal else 300)
 
 
@@ -56,6 +60,7 @@ def donut_chart(series, colors, center):
             sort=False,
             marker={"colors": [colors.get(label, GRAY) for label in labels]},
             textinfo="percent",
+            texttemplate="%{percent:.1%}",
             hovertemplate="%{label}: %{value} (%{percent})<extra></extra>",
         )
     )

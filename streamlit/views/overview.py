@@ -48,7 +48,10 @@ def render(provider):
         "Event date range", (first, last), min_value=first, max_value=last
     )
     categories = sorted(fights["weight_class"].dropna().unique().tolist())
-    chosen = st.multiselect("Original weight classes", categories, default=categories)
+    all_categories = st.checkbox("All weight classes", value=True)
+    chosen = categories if all_categories else st.multiselect(
+        "Original weight classes", categories, default=[]
+    )
     if len(selected) != 2:
         st.info("Select both dates.")
         return
