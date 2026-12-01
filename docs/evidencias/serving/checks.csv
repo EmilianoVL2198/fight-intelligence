@@ -1,0 +1,64 @@
+check,observed,expected,passed
+dim_date,1214,1214,True
+dim_event,1259,1259,True
+dim_weight_class,154,154,True
+dim_fighter,4581,4581,True
+fact_fight,11441,11441,True
+fact_fighter_performance,22882,22882,True
+serving_metadata,2,2,True
+primary_key_constraints,7,7,True
+foreign_key_constraints,10,10,True
+PK dim_date duplicates,0,0,True
+PK dim_date nulls,0,0,True
+PK dim_event duplicates,0,0,True
+PK dim_event nulls,0,0,True
+FK dim_event.event_date orphans,0,0,True
+PK dim_fighter duplicates,0,0,True
+PK dim_fighter nulls,0,0,True
+PK dim_weight_class duplicates,0,0,True
+PK dim_weight_class nulls,0,0,True
+PK fact_fight duplicates,0,0,True
+PK fact_fight nulls,0,0,True
+FK fact_fight.event_id orphans,0,0,True
+FK fact_fight.event_date orphans,0,0,True
+FK fact_fight.weight_class orphans,0,0,True
+FK fact_fight.winner_id orphans,0,0,True
+FK fact_fight.r_fighter_id orphans,0,0,True
+FK fact_fight.b_fighter_id orphans,0,0,True
+FK fact_fighter_performance.fight_id orphans,0,0,True
+FK fact_fighter_performance.fighter_id orphans,0,0,True
+FK fact_fighter_performance.opponent_id orphans,0,0,True
+PK fact_fighter_performance duplicates,0,0,True
+PK fact_fighter_performance nulls,0,0,True
+PK serving_metadata duplicates,0,0,True
+PK serving_metadata nulls,0,0,True
+two participations per fight,0,0,True
+rebuild dim_date minus rebuilt.main.dim_date,0,0,True
+rebuild rebuilt.main.dim_date minus dim_date,0,0,True
+rebuild dim_event minus rebuilt.main.dim_event,0,0,True
+rebuild rebuilt.main.dim_event minus dim_event,0,0,True
+rebuild dim_weight_class minus rebuilt.main.dim_weight_class,0,0,True
+rebuild rebuilt.main.dim_weight_class minus dim_weight_class,0,0,True
+rebuild dim_fighter minus rebuilt.main.dim_fighter,0,0,True
+rebuild rebuilt.main.dim_fighter minus dim_fighter,0,0,True
+rebuild fact_fight minus rebuilt.main.fact_fight,0,0,True
+rebuild rebuilt.main.fact_fight minus fact_fight,0,0,True
+rebuild fact_fighter_performance minus rebuilt.main.fact_fighter_performance,0,0,True
+rebuild rebuilt.main.fact_fighter_performance minus fact_fighter_performance,0,0,True
+rebuild serving_metadata minus rebuilt.main.serving_metadata,0,0,True
+rebuild rebuilt.main.serving_metadata minus serving_metadata,0,0,True
+rebuild vw_fight_overview minus rebuilt.main.vw_fight_overview,0,0,True
+rebuild rebuilt.main.vw_fight_overview minus vw_fight_overview,0,0,True
+rebuild vw_fighter_performance minus rebuilt.main.vw_fighter_performance,0,0,True
+rebuild rebuilt.main.vw_fighter_performance minus vw_fighter_performance,0,0,True
+rebuild vw_fighter_summary minus rebuilt.main.vw_fighter_summary,0,0,True
+rebuild rebuilt.main.vw_fighter_summary minus vw_fighter_summary,0,0,True
+rebuild vw_fighter_division_summary minus rebuilt.main.vw_fighter_division_summary,0,0,True
+rebuild rebuilt.main.vw_fighter_division_summary minus vw_fighter_division_summary,0,0,True
+rebuild vw_event_summary minus rebuilt.main.vw_event_summary,0,0,True
+rebuild rebuilt.main.vw_event_summary minus vw_event_summary,0,0,True
+rebuild vw_weight_class_summary minus rebuilt.main.vw_weight_class_summary,0,0,True
+rebuild rebuilt.main.vw_weight_class_summary minus vw_weight_class_summary,0,0,True
+rebuild vw_data_quality minus rebuilt.main.vw_data_quality,0,0,True
+rebuild rebuilt.main.vw_data_quality minus vw_data_quality,0,0,True
+production SHA-256 unchanged,6a5cf9f9d595609bd87076f06825e43eff90226c70cbd7755a3958a4a9566258,6a5cf9f9d595609bd87076f06825e43eff90226c70cbd7755a3958a4a9566258,True
