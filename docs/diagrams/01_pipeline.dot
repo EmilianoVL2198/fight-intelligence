@@ -1,0 +1,33 @@
+digraph G {
+graph [rankdir=TB,bgcolor="white",pad=.15,nodesep=.22,ranksep=.28];
+node [shape=box,style="solid",color="black",fontname="Times New Roman",fontsize=10];
+edge [fontname="Times New Roman",fontsize=9,color="black"];
+A [label="master.csv / fighter.csv"];
+B [label="RAW · run_ingestion"];
+A -> B [label=""];
+C [label="base_datos.db · raw_master / raw_fighter /\ningestion_metadata"];
+B -> C [label=""];
+D [label="EXTRACTED · run_extraction"];
+C -> D [label=""];
+E [label="extracted.db · extracted_master /\nextracted_fighter / extraction_metadata /\ncdc_changes"];
+D -> E [label=""];
+F [label="TRANSFORMED · run_transformation"];
+E -> F [label=""];
+G [label="master.parquet / fighter.parquet /\ntransformation_manifest.json"];
+F -> G [label=""];
+H [label="SERVING · build_serving"];
+G -> H [label=""];
+I [label="serving.db · dimensiones, hechos y siete\nvistas"];
+H -> I [label=""];
+J [label="PRESENTATION · Streamlit / Plotly"];
+I -> J [label=""];
+X [label="CDC JSON y log JSONL"];
+E -> X [label=""];
+Y [label="Linaje JSON, log, bitácoras y calidad CSV"];
+G -> Y [label=""];
+Z [label="Copias transformed_master / fighter.parquet"];
+G -> Z [label=""];
+P [label="streamlit/serving.db · copia portable"];
+I -> P [label=""];
+P -> J [label=""];
+}

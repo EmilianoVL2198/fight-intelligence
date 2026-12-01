@@ -1,0 +1,18 @@
+\section{Arquitectura del sistema}
+\figurapendiente{01_pipeline.pdf}{Flujo general del pipeline.}
+La arquitectura separa las responsabilidades de adquisición, extracción, transformación, almacenamiento analítico y presentación. Cada capa consume los productos de la anterior; la aplicación no necesita consultar los CSV originales.
+
+\begin{longtable}{p{.23\linewidth}p{.67\linewidth}}
+\rowcolor{gray!15} Capa & Producto y responsabilidad \\\hline
+RAW & SQLite: \path{base_datos.db}; conserva los datos de origen y permite auditar su estructura. \\
+EXTRACTED & SQLite: \path{extracted.db}; snapshots, historial CDC y metadatos. \\
+TRANSFORMED & \path{master.parquet}, \path{fighter.parquet} y manifiesto JSON; tipos, reglas de calidad y linaje. \\
+SERVING & DuckDB: \path{serving.db}; dimensiones, hechos y vistas analíticas. \\
+PRESENTATION & Streamlit y Plotly; navegación, filtros y visualizaciones. \\\hline
+\end{longtable}
+
+Python y Pandas permiten implementar reglas explícitas de procesamiento; SQLite proporciona persistencia relacional y transacciones para las primeras capas. Parquet permite almacenar columnas tipadas y DuckDB facilita consultas analíticas sobre el modelo dimensional. Pytest y Ruff apoyan las verificaciones automatizadas. Git y GitHub permiten separar el desarrollo de funcionalidades de su integración.
+
+La separación de las bases RAW y EXTRACTED es una decisión de implementación del proyecto. Algunos nombres y productos difieren de los ejemplos de la actividad; las exportaciones académicas A1--A5 están implementadas y certificadas. Las bases separadas permiten conservar RAW sin escrituras de extracción y delimitar la responsabilidad transaccional de CDC. La aceptación de esta diferencia frente al ejemplo de la rúbrica corresponde a la revisión conjunta.
+
+Los productos adicionales incluyen CDC JSON y JSONL, linaje JSON, log de transformación, bitácoras y calidad CSV, así como copias Parquet con prefijo académico. La aplicación prioriza su copia local de \path{serving.db} y, en el repositorio, admite la ruta de SERVING como alternativa. La fachada \path{utils.py} reexporta trece funciones de calidad sin duplicar su lógica.

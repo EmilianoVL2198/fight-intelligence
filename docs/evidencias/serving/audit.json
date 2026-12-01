@@ -1,0 +1,396 @@
+{
+  "commit": "9e65633c97ea151a32dd1a39253eaddcfe9f8ff5",
+  "manifest_sha256": "15743e05d1b556db03c7799979c43d71ce9377532c19b6f32fb06ed9dc94fcc1",
+  "database_sha256": "6a5cf9f9d595609bd87076f06825e43eff90226c70cbd7755a3958a4a9566258",
+  "source_comparisons": 134,
+  "views": {
+    "vw_fight_overview": 11441,
+    "vw_fighter_performance": 22882,
+    "vw_fighter_summary": 4124,
+    "vw_fighter_division_summary": 6056,
+    "vw_event_summary": 1259,
+    "vw_weight_class_summary": 154,
+    "vw_data_quality": 1
+  },
+  "checks": [
+    {
+      "check": "dim_date",
+      "observed": 1214,
+      "expected": 1214,
+      "passed": true
+    },
+    {
+      "check": "dim_event",
+      "observed": 1259,
+      "expected": 1259,
+      "passed": true
+    },
+    {
+      "check": "dim_weight_class",
+      "observed": 154,
+      "expected": 154,
+      "passed": true
+    },
+    {
+      "check": "dim_fighter",
+      "observed": 4581,
+      "expected": 4581,
+      "passed": true
+    },
+    {
+      "check": "fact_fight",
+      "observed": 11441,
+      "expected": 11441,
+      "passed": true
+    },
+    {
+      "check": "fact_fighter_performance",
+      "observed": 22882,
+      "expected": 22882,
+      "passed": true
+    },
+    {
+      "check": "serving_metadata",
+      "observed": 2,
+      "expected": 2,
+      "passed": true
+    },
+    {
+      "check": "primary_key_constraints",
+      "observed": 7,
+      "expected": 7,
+      "passed": true
+    },
+    {
+      "check": "foreign_key_constraints",
+      "observed": 10,
+      "expected": 10,
+      "passed": true
+    },
+    {
+      "check": "PK dim_date duplicates",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "PK dim_date nulls",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "PK dim_event duplicates",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "PK dim_event nulls",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "FK dim_event.event_date orphans",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "PK dim_fighter duplicates",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "PK dim_fighter nulls",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "PK dim_weight_class duplicates",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "PK dim_weight_class nulls",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "PK fact_fight duplicates",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "PK fact_fight nulls",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "FK fact_fight.event_id orphans",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "FK fact_fight.event_date orphans",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "FK fact_fight.weight_class orphans",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "FK fact_fight.winner_id orphans",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "FK fact_fight.r_fighter_id orphans",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "FK fact_fight.b_fighter_id orphans",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "FK fact_fighter_performance.fight_id orphans",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "FK fact_fighter_performance.fighter_id orphans",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "FK fact_fighter_performance.opponent_id orphans",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "PK fact_fighter_performance duplicates",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "PK fact_fighter_performance nulls",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "PK serving_metadata duplicates",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "PK serving_metadata nulls",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "two participations per fight",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "rebuild dim_date minus rebuilt.main.dim_date",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "rebuild rebuilt.main.dim_date minus dim_date",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "rebuild dim_event minus rebuilt.main.dim_event",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "rebuild rebuilt.main.dim_event minus dim_event",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "rebuild dim_weight_class minus rebuilt.main.dim_weight_class",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "rebuild rebuilt.main.dim_weight_class minus dim_weight_class",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "rebuild dim_fighter minus rebuilt.main.dim_fighter",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "rebuild rebuilt.main.dim_fighter minus dim_fighter",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "rebuild fact_fight minus rebuilt.main.fact_fight",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "rebuild rebuilt.main.fact_fight minus fact_fight",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "rebuild fact_fighter_performance minus rebuilt.main.fact_fighter_performance",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "rebuild rebuilt.main.fact_fighter_performance minus fact_fighter_performance",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "rebuild serving_metadata minus rebuilt.main.serving_metadata",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "rebuild rebuilt.main.serving_metadata minus serving_metadata",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "rebuild vw_fight_overview minus rebuilt.main.vw_fight_overview",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "rebuild rebuilt.main.vw_fight_overview minus vw_fight_overview",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "rebuild vw_fighter_performance minus rebuilt.main.vw_fighter_performance",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "rebuild rebuilt.main.vw_fighter_performance minus vw_fighter_performance",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "rebuild vw_fighter_summary minus rebuilt.main.vw_fighter_summary",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "rebuild rebuilt.main.vw_fighter_summary minus vw_fighter_summary",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "rebuild vw_fighter_division_summary minus rebuilt.main.vw_fighter_division_summary",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "rebuild rebuilt.main.vw_fighter_division_summary minus vw_fighter_division_summary",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "rebuild vw_event_summary minus rebuilt.main.vw_event_summary",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "rebuild rebuilt.main.vw_event_summary minus vw_event_summary",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "rebuild vw_weight_class_summary minus rebuilt.main.vw_weight_class_summary",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "rebuild rebuilt.main.vw_weight_class_summary minus vw_weight_class_summary",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "rebuild vw_data_quality minus rebuilt.main.vw_data_quality",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "rebuild rebuilt.main.vw_data_quality minus vw_data_quality",
+      "observed": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "production SHA-256 unchanged",
+      "observed": "6a5cf9f9d595609bd87076f06825e43eff90226c70cbd7755a3958a4a9566258",
+      "expected": "6a5cf9f9d595609bd87076f06825e43eff90226c70cbd7755a3958a4a9566258",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

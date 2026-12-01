@@ -1,0 +1,30 @@
+\subsection{Certificación integrada final}
+El código certificado corresponde al commit \path{a9b2b28} (identificador completo en el anexo). En macOS arm64, Python 3.12.9 y DuckDB 2.0.1, la terminal final registra 466 pruebas aprobadas en 13.20 segundos, sin fallos, errores ni omisiones. Ruff aprobó su alcance de doce archivos y pip check no reportó incompatibilidades. El resumen automático registra 13.19 segundos; se adopta el tiempo de la terminal final.
+\begin{table}[htbp]\centering\caption{Resultados certificados de validación.}
+\begin{tabular}{lr}\toprule\rowcolor{gray!15} Indicador & Resultado \\\midrule
+Pruebas Pytest & 466/466 \\
+Comprobaciones SERVING & 63/63 \\
+Comparaciones con fuentes & 134 \\
+Relaciones sin huérfanos & 10/10 \\
+Productos académicos reproducibles & 13/13 \\
+Inventario de entrega verificado & 206/206 \\
+Inventario de evidencias verificado & 80/80 \\\bottomrule\end{tabular}\end{table}
+\begin{table}[htbp]\centering\caption{Ejecución certificada de notebooks.}
+\begin{tabular}{lrr}\toprule\rowcolor{gray!15} Notebook & Celdas & Segundos \\\midrule
+INGESTA & 6 & 2.387 \\
+AUDITORIA RAW & 22 & 1.679 \\
+CDC DEMO & 18 & 3.843 \\
+EXTRACCION & 12 & 10.051 \\
+TRANSFORMACION & 6 & 10.396 \\
+SERVING & 3 & 5.355 \\
+Total & 67 & 33.711 \\\bottomrule\end{tabular}\end{table}
+\begin{table}[htbp]\centering\caption{Lectura certificada de las vistas analíticas.}
+\begin{tabular}{lr}\toprule\rowcolor{gray!15} Vista & Filas \\\midrule
+\path{vw_fight_overview} & 11441 \\
+\path{vw_fighter_performance} & 22882 \\
+\path{vw_fighter_summary} & 4124 \\
+\path{vw_fighter_division_summary} & 6056 \\
+\path{vw_event_summary} & 1259 \\
+\path{vw_weight_class_summary} & 154 \\
+\path{vw_data_quality} & 1 \\\bottomrule\end{tabular}\end{table}
+Se comprobó la equivalencia lógica de la reconstrucción SERVING mediante diferencias bidireccionales de tablas y vistas, y la reproducibilidad binaria de exportaciones sobre los mismos insumos. No se realizó una segunda reconstrucción integral desde CSV. El notebook de auditoría RAW conserva huellas históricas distintas de las fuentes certificadas; las huellas actuales se verifican con el inventario de entrega. Quedan como mejoras el cierre explícito de SQLite y la serialización JSON con \path{allow_nan=False} en A2. La revisión documental no vuelve a ejecutar el código congelado.

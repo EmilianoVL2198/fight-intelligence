@@ -1,0 +1,22 @@
+digraph G {
+graph [rankdir=TB,bgcolor="white",pad=.15,nodesep=.22,ranksep=.28];
+node [shape=box,style="solid",color="black",fontname="Times New Roman",fontsize=10];
+edge [fontname="Times New Roman",fontsize=9,color="black"];
+DIM_DATE [label="DIM_DATE\nDATE event_date PK"];
+DIM_EVENT [label="DIM_EVENT\nVARCHAR event_id PK\nDATE event_date FK"];
+DIM_WEIGHT_CLASS [label="DIM_WEIGHT_CLASS\nVARCHAR weight_class PK"];
+DIM_FIGHTER [label="DIM_FIGHTER\nVARCHAR fighter_id PK"];
+FACT_FIGHT [label="FACT_FIGHT\nVARCHAR fight_id PK\nVARCHAR event_id FK\nDATE event_date FK\nVARCHAR weight_class FK\nVARCHAR r_fighter_id FK\nVARCHAR b_fighter_id FK\nVARCHAR winner_id FK"];
+FACT_FIGHTER_PERFORMANCE [label="FACT_FIGHTER_PERFORMANCE\nVARCHAR fight_id PK, FK\nVARCHAR fighter_id PK, FK\nVARCHAR opponent_id FK"];
+SERVING_METADATA [label="SERVING_METADATA\nVARCHAR dataset PK"];
+DIM_DATE -> DIM_EVENT [label="event_date"];
+DIM_DATE -> FACT_FIGHT [label="event_date"];
+DIM_EVENT -> FACT_FIGHT [label="event_id"];
+DIM_WEIGHT_CLASS -> FACT_FIGHT [label="weight_class"];
+DIM_FIGHTER -> FACT_FIGHT [label="r_fighter_id"];
+DIM_FIGHTER -> FACT_FIGHT [label="b_fighter_id"];
+DIM_FIGHTER -> FACT_FIGHT [label="winner_id"];
+FACT_FIGHT -> FACT_FIGHTER_PERFORMANCE [label="fight_id"];
+DIM_FIGHTER -> FACT_FIGHTER_PERFORMANCE [label="fighter_id"];
+DIM_FIGHTER -> FACT_FIGHTER_PERFORMANCE [label="opponent_id"];
+}

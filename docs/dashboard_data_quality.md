@@ -1,0 +1,3 @@
+# Data Quality
+
+Global counts come from `vw_data_quality`; classification is a sum of official fight counts in `vw_weight_class_summary`. Fight inspection uses flags in `vw_fight_overview`. Percentages are presentation ratios, not sporting metrics. A zero denominator displays no records. The issue selector does not change global counts. Missing statistics, all-zero statistics and unresolved duration may overlap. Catalog-level indicators are not expanded into invented fighter identities. Consumer consistency checks do not replace RAW/CDC/TRANSFORMED/SERVING validation. DEMO is synthetic; real DuckDB validation remains pending.

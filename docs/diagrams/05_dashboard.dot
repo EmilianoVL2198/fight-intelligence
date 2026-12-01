@@ -1,0 +1,32 @@
+digraph G {
+graph [rankdir=TB,bgcolor="white",pad=.15,nodesep=.22,ranksep=.28];
+node [shape=box,style="solid",color="black",fontname="Times New Roman",fontsize=10];
+edge [fontname="Times New Roman",fontsize=9,color="black"];
+A [label="app.py · navigation"];
+B [label="Modo explícito"];
+A -> B [label=""];
+C [label="DemoProvider · datos sintéticos"];
+B -> C [label="DEMO"];
+D [label="DuckDBProvider · subprocess"];
+B -> D [label="SERVING"];
+E [label="Modelado_de_Datos/serving.db"];
+E -> D [label="Solo lectura"];
+F [label="Arrow IPC · validación de columnas y tipos"];
+D -> F [label=""];
+G [label="DataProvider.read · whitelist y\nvalidate_frame"];
+C -> G [label=""];
+F -> G [label=""];
+H [label="DataFrame independiente"];
+G -> H [label=""];
+I [label="Overview / Fighter Explorer / Fighter\nComparison"];
+H -> I [label=""];
+J [label="Rankings / Events & Divisions / Data\nQuality"];
+H -> J [label=""];
+K [label="Streamlit y Plotly"];
+I -> K [label=""];
+J -> K [label=""];
+L [label="Mensaje de error; sin fallback automático"];
+D -> L [label="Error de lectura"];
+P [label="streamlit/serving.db · prioridad local"];
+P -> D [label=""];
+}
