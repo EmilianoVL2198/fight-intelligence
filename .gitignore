@@ -78,3 +78,6 @@ htmlcov/
 # Reportes académicos de calidad
 /Transformacion_de_Datos/Reportes/calidad_transformed_master.csv
 /Transformacion_de_Datos/Reportes/calidad_transformed_fighter.csv
+
+# Alias académico generado
+/Codes/MODELADO.ipynb
