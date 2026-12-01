@@ -2,6 +2,7 @@
 
 import plotly.graph_objects as go
 from components.fighter_metrics import fighter_labels
+from components.octagon import section_label
 from components.presentation import display_table, polish_chart
 from components.ranking_metrics import RANK_METRICS, rank_fighters
 
@@ -10,6 +11,7 @@ import streamlit as st
 
 def render(provider):
     st.header("Rankings")
+    section_label("01", "LEADERBOARD", "Official historical metrics")
     overall = provider.read("vw_fighter_summary")
     divisions = provider.read("vw_fighter_division_summary")
     categories = sorted(divisions["weight_class"].unique().tolist())
@@ -42,12 +44,20 @@ def render(provider):
     labels = fighter_labels(ranked)
     names = ranked["fighter_id"].map(labels).tolist()
     values = ranked[metric].astype(float).tolist()
+    section_label("02", "TOP CONTENDERS", RANK_METRICS[metric])
+    for position, col in enumerate(st.columns(min(3, len(ranked)))):
+        with col.container(border=True):
+            st.caption(f"RANK / {position + 1:02d}")
+            st.subheader(names[position].rsplit(" [", 1)[0])
+            st.metric(RANK_METRICS[metric], f"{values[position]:.1f}")
+            st.caption(f"{int(ranked.iloc[position]['fights'])} fights")
+    section_label("03", "FIELD COMPARISON", "Ranked by selected metric")
     fig = go.Figure(
         go.Bar(
             x=values,
             y=names,
             orientation="h",
-            marker_color="#3B82F6",
+            marker_color=["#FF4560" if i == 0 else "#64748B" for i in range(len(names))],
             text=[f"{v:.1f}" for v in values],
             textposition="auto",
         )
@@ -61,6 +71,7 @@ def render(provider):
         height=max(300, 28 * len(names) + 100),
     )
     polish_chart(fig, use_container_width=True)
+    section_label("04", "OFFICIAL STANDINGS", "Full selected ranking")
     table = ranked[
         ["fighter_id", "fights", "stats_fights", "timed_stats_fights", metric]
     ].copy()

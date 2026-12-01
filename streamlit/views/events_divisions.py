@@ -3,6 +3,7 @@
 import pandas as pd
 from components.charts import BLUE, count_chart
 from components.event_filters import event_fights, filter_events
+from components.octagon import section_label
 from components.presentation import display_table, polish_chart
 
 import streamlit as st
@@ -29,6 +30,7 @@ def _details(frame):
 
 def render(provider):
     st.header("Events & Divisions")
+    section_label("01", "COMBAT ARCHIVE", "Historical event index")
     events = provider.read("vw_event_summary")
     weights = provider.read("vw_weight_class_summary")
     fights = provider.read("vw_fight_overview")
@@ -57,6 +59,7 @@ def render(provider):
                 filtered = filter_events(events, *selected).sort_values(
                     "event_date", ascending=False
                 )
+                section_label("02", "EVENT INDEX", f"{len(filtered):,} matching events")
                 display_table(filtered, hide_index=True)
                 if filtered.empty:
                     st.info("No events match the selected dates.")
@@ -68,7 +71,9 @@ def render(provider):
                     chosen = st.selectbox(
                         "Event details", list(labels), format_func=labels.get
                     )
-                    _details(event_fights(fights, chosen))
+                    selected_fights = event_fights(fights, chosen)
+                    section_label("03", "FIGHT CARD", f"{len(selected_fights):,} bouts")
+                    _details(selected_fights)
     with division_tab:
         st.caption(
             "Official all-time weight-class summaries; event date filter does not apply here."
@@ -91,6 +96,7 @@ def render(provider):
                 ordered = filtered.sort_values(
                     ["fights", "weight_class"], ascending=[False, True]
                 )
+                section_label("02", "DIVISION ACTIVITY", "Top 15 original weight classes")
                 polish_chart(
                     count_chart(
                         ordered.head(15).set_index("weight_class")["fights"],
@@ -104,4 +110,5 @@ def render(provider):
                 chosen = st.selectbox(
                     "Weight class details", ordered["weight_class"].tolist()
                 )
+                section_label("03", "DIVISION ARCHIVE", str(chosen))
                 _details(fights.loc[fights["weight_class"].eq(chosen)])
