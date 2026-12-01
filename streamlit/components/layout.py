@@ -13,8 +13,13 @@ PAGES = (
 
 
 def navigation():
-    st.sidebar.title("FIGHT INTELLIGENCE")
-    st.sidebar.caption("COMBAT SPORTS ANALYTICS")
+    st.sidebar.markdown(
+        """<div class="fi-brand"><div class="fi-logo">FI</div>
+        <div><strong>FIGHT<br>INTELLIGENCE</strong>
+        <small>OCTAGON PRO / 01</small></div></div>
+        <div class="fi-nav-label">DATA PLATFORM / NAVIGATION</div>""",
+        unsafe_allow_html=True,
+    )
     mode = st.sidebar.radio("Data source", ("DEMO", "SERVING"))
     page = st.sidebar.radio("Navigation", PAGES)
     return mode, page

@@ -2,20 +2,20 @@
 
 import plotly.graph_objects as go
 
-RED = "#EF4444"
-BLUE = "#3B82F6"
-GREEN = "#22C55E"
+RED = "#E31837"
+BLUE = "#3478F6"
+GREEN = "#00C9A7"
 GRAY = "#64748B"
 
 
 def _style(fig, height):
     fig.update_layout(
         template="plotly_dark",
-        paper_bgcolor="#161D27",
-        plot_bgcolor="#161D27",
+        paper_bgcolor="#16181D",
+        plot_bgcolor="#16181D",
         height=height,
         margin={"l": 20, "r": 25, "t": 30, "b": 30},
-        font={"color": "#F8FAFC"},
+        font={"color": "#F4F4F5"},
     )
     return fig
 
