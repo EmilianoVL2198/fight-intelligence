@@ -8,7 +8,11 @@ RAW_DIR = PROJECT_ROOT / "Ingesta_de_Datos" / "Datasets_raw"
 RAW_DB = PROJECT_ROOT / "Ingesta_de_Datos" / "Base_de_datos" / "base_datos.db"
 
 # EXTRACTED
-EXTRACTION_LOGS = PROJECT_ROOT / "Extraccion_de_Datos" / "Logs"
+EXTRACTED_DIR = PROJECT_ROOT / "Extraccion_de_Datos"
+
+EXTRACTED_DB = EXTRACTED_DIR / "Base_de_datos" / "extracted.db"
+
+EXTRACTION_LOGS = EXTRACTED_DIR / "Logs"
 
 # TRANSFORMED
 PROCESSED_DIR = PROJECT_ROOT / "Transformacion_de_Datos" / "Processed"

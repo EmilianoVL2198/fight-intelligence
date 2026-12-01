@@ -1,0 +1,60 @@
+/* Octagon Pro: broadcast typography, graphite surfaces, telemetry accents. */
+:root { --fi-red:#E31837; --fi-ink:#08090B; --fi-panel:#16181D; --fi-muted:#A1A8B3; }
+.stApp {background:var(--fi-ink);}
+[data-testid="stMainBlockContainer"] {max-width:1600px; padding-top:2rem;}
+[data-testid="stSidebar"] {background:#101216; border-right:1px solid #30343C;}
+.fi-brand {display:flex; align-items:center; gap:12px; padding:16px 0 24px; border-bottom:2px solid var(--fi-red);}
+.fi-logo {background:var(--fi-red); color:white; font-size:25px; font-weight:900; font-style:italic; width:52px; height:52px; display:grid; place-items:center; clip-path:polygon(29% 0,71% 0,100% 29%,100% 71%,71% 100%,29% 100%,0 71%,0 29%);}
+.fi-brand strong {font-size:19px; line-height:1; font-style:italic; letter-spacing:-.6px; display:block;}
+.fi-brand small,.fi-nav-label {font-size:10px; color:var(--fi-muted); letter-spacing:1.6px; display:block; margin-top:8px;}
+.fi-nav-label {margin:20px 0 4px;}
+[data-testid="stSidebar"] [role="radiogroup"] label {padding:8px 10px; border-left:2px solid transparent; border-radius:2px;}
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {background:#25151B; border-left-color:var(--fi-red);}
+.fi-hero {position:relative; overflow:hidden; isolation:isolate; min-height:250px; display:flex; align-items:center; padding:clamp(20px,4vw,48px); background:linear-gradient(110deg,#14161B 20%,#1F1017 72%,#08090B); border:1px solid #343039; border-left:5px solid var(--fi-red);}
+.fi-cage {position:absolute; z-index:-1; width:48%; right:0; top:50%; transform:translateY(-50%) rotate(-12deg); opacity:.5;}
+.fi-hero-copy {max-width:80%;}
+.fi-kicker {color:#FF667B; font-size:11px; font-weight:800; letter-spacing:2px;}
+.fi-headline {font-family:Impact,'Arial Narrow',Arial,sans-serif; font-weight:900; font-style:italic; font-size:clamp(32px,5vw,72px); line-height:1.02; letter-spacing:-1px; margin:14px 0; color:#F4F4F5;}
+.fi-headline span {color:#FF4560;}
+.fi-description {color:#C1C6CE; font-size:14px;}
+.fi-section {display:flex; align-items:center; gap:12px; border-bottom:1px solid #30343C; padding:14px 0 9px; margin-top:12px; flex-wrap:wrap;}
+.fi-section b {color:#FF4560; font-size:20px; font-style:italic;}
+.fi-section strong {font-size:13px; letter-spacing:1.2px;}
+.fi-section span {margin-left:auto; color:var(--fi-muted); font-size:12px;}
+[data-testid="stVerticalBlockBorderWrapper"] {border-radius:4px;}
+[data-testid="stMetric"] {padding:8px 4px;}
+[data-testid="stMetricLabel"] {height:auto!important; min-height:2.6em;}
+[data-testid="stMetricLabel"] p {white-space:normal!important; overflow:visible!important; text-overflow:clip!important; color:#B8BEC8; font-size:12px; text-transform:uppercase; letter-spacing:.6px;}
+[data-testid="stMetricValue"] {font-family:'Arial Narrow',Arial,sans-serif; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:-1.5px;}
+[data-testid="stHeading"] h1,[data-testid="stHeading"] h2 {font-weight:850; letter-spacing:-.7px;}
+@media(max-width:700px){.fi-hero-copy{max-width:100%;}.fi-cage{opacity:.18;width:75%;}.fi-section span{margin-left:0;}}
+/* Block 02: athlete dossiers and broadcast matchup. */
+.fi-hero {min-height:210px;padding:clamp(18px,2.5vw,32px);}
+.fi-headline {font-size:clamp(32px,4.2vw,64px);}
+[data-testid="stSidebar"] [role="radiogroup"] label {width:100%;}
+.fi-fighter {--corner:#FF4560;background:linear-gradient(135deg,#23151C,#16181D 65%);border:1px solid #36343C;border-top:4px solid var(--corner);padding:clamp(16px,2vw,28px);min-width:0;}
+.fi-fighter.fi-blue {--corner:#5995FF;background:linear-gradient(135deg,#142239,#16181D 65%);}
+.fi-fighter .fi-kicker {color:var(--corner);}
+.fi-athlete {display:flex;align-items:center;gap:16px;margin:22px 0;}
+.fi-monogram {flex:none;width:76px;height:76px;display:grid;place-items:center;background:var(--corner);color:#08090B;font-size:30px;font-weight:900;font-style:italic;clip-path:polygon(29% 0,71% 0,100% 29%,100% 71%,71% 100%,29% 100%,0 71%,0 29%);}
+.fi-athlete-name {font-family:Impact,'Arial Narrow',Arial,sans-serif;font-size:clamp(22px,3vw,44px);font-style:italic;text-transform:uppercase;line-height:1.1;overflow-wrap:anywhere;}
+.fi-id {font-size:11px;color:#B8BEC8;letter-spacing:.7px;overflow-wrap:anywhere;}
+.fi-record {font-size:clamp(32px,4vw,60px);font-weight:900;font-style:italic;line-height:1.15;}
+.fi-rate {color:var(--corner);font-size:32px;font-weight:850;margin:16px 0;}
+.fi-rate small {font-size:11px;color:#B8BEC8;letter-spacing:1px;}
+
+/* Block 04: compact athlete cards and consistent dashboard spacing. */
+.fi-fighter {padding:clamp(14px,1.5vw,22px);}
+.fi-athlete {margin:14px 0;gap:12px;}
+.fi-monogram {width:60px;height:60px;font-size:25px;}
+.fi-record {font-size:clamp(30px,3.2vw,48px);}
+.fi-rate {margin:8px 0;font-size:28px;}
+.fi-id {font-size:10px;letter-spacing:.4px;}
+.fi-fighter .fi-kicker {font-size:10px;}
+[data-testid="stSidebar"] [role="radiogroup"] label {transition:background .15s ease;}
+[data-testid="stSidebar"] [role="radiogroup"] label:hover {background:#20232A;}
+@media(prefers-reduced-motion:reduce){[data-testid="stSidebar"] [role="radiogroup"] label{transition:none;}}
+
+/* Final polish: compact section rhythm. */
+.fi-section {margin-top:4px;padding-top:8px;padding-bottom:8px;}
+[data-testid="stMetric"] {padding:4px 2px;}

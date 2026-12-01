@@ -1,0 +1,16 @@
+flowchart TD
+ A["master.csv / fighter.csv"] --> B["RAW · run_ingestion"]
+ B --> C["base_datos.db · raw_master / raw_fighter / ingestion_metadata"]
+ C --> D["EXTRACTED · run_extraction"]
+ D --> E["extracted.db · extracted_master / extracted_fighter / extraction_metadata / cdc_changes"]
+ E --> F["TRANSFORMED · run_transformation"]
+ F --> G["master.parquet / fighter.parquet / transformation_manifest.json"]
+ G --> H["SERVING · build_serving"]
+ H --> I["serving.db · dimensiones, hechos y siete vistas"]
+ I --> J["PRESENTATION · Streamlit / Plotly"]
+
+ E --> X["CDC JSON y log JSONL"]
+ G --> Y["Linaje JSON, log, bitácoras y calidad CSV"]
+ G --> Z["Copias transformed_master / fighter.parquet"]
+ I --> P["streamlit/serving.db · copia portable"]
+ P --> J

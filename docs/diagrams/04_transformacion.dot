@@ -1,0 +1,35 @@
+digraph G {
+graph [rankdir=TB,bgcolor="white",pad=.15,nodesep=.22,ranksep=.28];
+node [shape=box,style="solid",color="black",fontname="Times New Roman",fontsize=10];
+edge [fontname="Times New Roman",fontsize=9,color="black"];
+A [label="extracted.db · snapshots y metadatos"];
+B [label="read_extracted"];
+A -> B [label=""];
+C [label="transform_master"];
+B -> C [label=""];
+D [label="transform_fighter"];
+B -> D [label=""];
+E [label="validate_output: esquema y claves"];
+C -> E [label=""];
+D -> E [label=""];
+F [label="Orden por clave natural y\nvalidate_references"];
+E -> F [label=""];
+G [label="Parquet temporal · PyArrow / Snappy"];
+F -> G [label=""];
+H [label="Lectura de retorno y assert_frame_equal"];
+G -> H [label=""];
+I [label="Manifiesto: SHA-256, dimensiones, calidad y\norigen"];
+H -> I [label=""];
+J [label="Respaldar archivos existentes"];
+I -> J [label=""];
+K [label="os.replace: Parquet y manifiesto al final"];
+J -> K [label=""];
+L [label="Processed: tres archivos publicados"];
+K -> L [label=""];
+M [label="Restaurar archivos reemplazados"];
+K -> M [label="Excepción controlada"];
+X [label="academic_lineage / bitacora / quality"];
+L -> X [label=""];
+Y [label="academic_compatibility · copias Parquet"];
+L -> Y [label=""];
+}

@@ -1,0 +1,31 @@
+digraph G {
+graph [rankdir=TB,bgcolor="white",pad=.15,nodesep=.22,ranksep=.28];
+node [shape=box,style="solid",color="black",fontname="Times New Roman",fontsize=10];
+edge [fontname="Times New Roman",fontsize=9,color="black"];
+A [label="RAW: lectura de ambos datasets y metadatos"];
+B [label="BEGIN IMMEDIATE en EXTRACTED"];
+A -> B [label=""];
+C [label="Por dataset: snapshot anterior y clave\nnatural"];
+B -> C [label=""];
+D [label="add_row_hashes: SHA-256; verificar hashes\nanteriores"];
+C -> D [label=""];
+E [label="detect_changes y validate_change_set"];
+D -> E [label=""];
+F [label="INSERT / UPDATE / DELETE / UNCHANGED"];
+E -> F [label=""];
+G [label="register_extraction y persist_cdc_changes"];
+F -> G [label=""];
+H [label="apply_snapshot_changes y validate_snapshot"];
+G -> H [label=""];
+I [label="Ambos datasets e integridad FK válidos?"];
+H -> I [label=""];
+J [label="COMMIT: extracted.db"];
+I -> J [label="Sí"];
+K [label="ROLLBACK de la transacción"];
+I -> K [label="No"];
+C -> K [label="Eliminación total no autorizada"];
+D -> K [label="Error de integridad"];
+H -> K [label="Excepción"];
+X [label="academic_exports · CDC JSON y log JSONL"];
+J -> X [label=""];
+}
