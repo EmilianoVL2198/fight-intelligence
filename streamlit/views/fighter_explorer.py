@@ -7,6 +7,7 @@ from components.fighter_metrics import (
     fighter_labels,
     select_summary,
 )
+from components.octagon import fighter_card, section_label
 from components.presentation import display_table
 
 import streamlit as st
@@ -29,25 +30,23 @@ def render(provider):
         .unique()
         .tolist()
     )
-    scope = st.selectbox(
+    scope_option = st.selectbox(
         "Summary scope",
-        [None, *sorted(categories)],
-        format_func=lambda x: "Overall" if x is None else x,
-        key="explorer_scope",
+        ["Overall", *sorted(categories)],
+        key=f"explorer_scope_{fighter}",
     )
+    scope = None if scope_option == "Overall" else scope_option
     selected = select_summary(overall, divisions, fighter, scope)
     if selected.empty:
         st.info("No summary available.")
         return
     row = selected.iloc[0]
-    st.subheader(labels[fighter])
-    cols = st.columns(4)
-    for col, field in zip(cols, ["wins", "losses", "draws", "no_contests"]):
-        col.metric(field.replace("_", " ").title(), int(row[field]), border=True)
-    st.caption(
-        f"Fights: {row['fights']} | With stats: {row['stats_fights']} | Timed stats: {row['timed_stats_fights']}"
-    )
-    st.subheader("Technical performance")
+    fighter_card(row)
+    section_label("01", "TECHNICAL PERFORMANCE", "Official summary")
+    cols = st.columns(3)
+    for col, key in zip(cols, ("sig_str_accuracy_pct", "td_accuracy_pct", "finish_win_pct"), strict=True):
+        value = display_value(row[key])
+        col.metric(METRICS[key], value if value == "N/A" else f"{value}%", border=True)
     display_table(
         pd.DataFrame(
             {
@@ -57,7 +56,7 @@ def render(provider):
         ),
         hide_index=True,
     )
-    st.subheader("Fight history")
+    section_label("02", "FIGHT HISTORY", "Chronological archive")
     history = provider.read("vw_fighter_performance")
     history = history.loc[history["fighter_id"].eq(fighter)]
     if scope is not None:

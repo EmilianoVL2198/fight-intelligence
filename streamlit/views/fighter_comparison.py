@@ -9,6 +9,7 @@ from components.fighter_metrics import (
     head_to_head,
     select_summary,
 )
+from components.octagon import fighter_card, section_label
 from components.presentation import display_table, polish_chart
 
 import streamlit as st
@@ -36,25 +37,23 @@ def render(provider):
         set(divisions.loc[divisions["fighter_id"].eq(x), "weight_class"].dropna())
         for x in (first, second)
     ]
-    scope = st.selectbox(
+    scope_option = st.selectbox(
         "Shared summary scope",
-        [None, *sorted(categories[0] & categories[1])],
-        format_func=lambda x: "Overall" if x is None else x,
-        key="comparison_scope",
+        ["Overall", *sorted(categories[0] & categories[1])],
+        key=f"comparison_scope_{first}_{second}",
     )
+    scope = None if scope_option == "Overall" else scope_option
     rows = [select_summary(overall, divisions, x, scope) for x in (first, second)]
     if any(row.empty for row in rows):
         st.info("No comparable summaries available.")
         return
     a, b = [row.iloc[0] for row in rows]
-    for col, row, color, fid in [(left, a, "red", first), (right, b, "blue", second)]:
-        with col.container(border=True):
-            st.markdown(f":{color}[**{color.upper()} CORNER**]")
-            st.text(labels[fid])
-            st.metric("W – L – D", f"{row['wins']} – {row['losses']} – {row['draws']}")
-            st.caption(
-                f"Fights: {row['fights']} | NC: {row['no_contests']} | With stats: {row['stats_fights']} | Timed: {row['timed_stats_fights']}"
-            )
+    red, blue = st.columns(2)
+    with red:
+        fighter_card(a, "red")
+    with blue:
+        fighter_card(b, "blue")
+    section_label("01", "MATCHUP TELEMETRY", "Shared summary scope")
     st.caption("Descriptive comparison only. N/A means unavailable, not zero.")
     display_table(
         pd.DataFrame(
@@ -66,6 +65,27 @@ def render(provider):
         ),
         hide_index=True,
     )
+    radar_fields = [
+        k for k in METRICS
+        if k.endswith("_pct") and k != "control_pct"
+        and pd.notna(a[k]) and pd.notna(b[k])
+        and 0 <= a[k] <= 100 and 0 <= b[k] <= 100
+    ]
+    if len(radar_fields) >= 3:
+        radar = go.Figure()
+        for row, name, color in [(a, "Red corner", "#FF4560"), (b, "Blue corner", "#5995FF")]:
+            axes = [METRICS[k] for k in radar_fields]
+            values = [float(row[k]) for k in radar_fields]
+            radar.add_scatterpolar(
+                r=[*values, values[0]], theta=[*axes, axes[0]], name=name,
+                fill="toself", opacity=0.65, line_color=color,
+            )
+        radar.update_layout(
+            polar={"bgcolor": "#16181D", "radialaxis": {"range": [0, 100]}},
+            height=420, margin={"l": 70, "r": 70, "t": 35, "b": 35},
+        )
+        polish_chart(radar, key="matchup_radar")
+        st.caption("Radar includes shared, available bounded percentages only; no composite score.")
     fields = [k for k in METRICS if k.endswith("_pct")]
     fig = go.Figure()
     for row, name, color in [
@@ -83,7 +103,7 @@ def render(provider):
         barmode="group", template="plotly_dark", xaxis_title="Percent", height=400
     )
     polish_chart(fig, key="fighter_comparison_chart")
-    st.subheader("Head-to-head history")
+    section_label("02", "HEAD-TO-HEAD HISTORY", "Direct encounters")
     fights = head_to_head(provider.read("vw_fight_overview"), first, second)
     if scope is not None:
         fights = fights.loc[fights["weight_class"].eq(scope)]

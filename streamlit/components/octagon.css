@@ -28,3 +28,17 @@
 [data-testid="stMetricValue"] {font-family:'Arial Narrow',Arial,sans-serif; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:-1.5px;}
 [data-testid="stHeading"] h1,[data-testid="stHeading"] h2 {font-weight:850; letter-spacing:-.7px;}
 @media(max-width:700px){.fi-hero-copy{max-width:100%;}.fi-cage{opacity:.18;width:75%;}.fi-section span{margin-left:0;}}
+/* Block 02: athlete dossiers and broadcast matchup. */
+.fi-hero {min-height:210px;padding:clamp(18px,2.5vw,32px);}
+.fi-headline {font-size:clamp(32px,4.2vw,64px);}
+[data-testid="stSidebar"] [role="radiogroup"] label {width:100%;}
+.fi-fighter {--corner:#FF4560;background:linear-gradient(135deg,#23151C,#16181D 65%);border:1px solid #36343C;border-top:4px solid var(--corner);padding:clamp(16px,2vw,28px);min-width:0;}
+.fi-fighter.fi-blue {--corner:#5995FF;background:linear-gradient(135deg,#142239,#16181D 65%);}
+.fi-fighter .fi-kicker {color:var(--corner);}
+.fi-athlete {display:flex;align-items:center;gap:16px;margin:22px 0;}
+.fi-monogram {flex:none;width:76px;height:76px;display:grid;place-items:center;background:var(--corner);color:#08090B;font-size:30px;font-weight:900;font-style:italic;clip-path:polygon(29% 0,71% 0,100% 29%,100% 71%,71% 100%,29% 100%,0 71%,0 29%);}
+.fi-athlete-name {font-family:Impact,'Arial Narrow',Arial,sans-serif;font-size:clamp(22px,3vw,44px);font-style:italic;text-transform:uppercase;line-height:1.1;overflow-wrap:anywhere;}
+.fi-id {font-size:11px;color:#B8BEC8;letter-spacing:.7px;overflow-wrap:anywhere;}
+.fi-record {font-size:clamp(32px,4vw,60px);font-weight:900;font-style:italic;line-height:1.15;}
+.fi-rate {color:var(--corner);font-size:32px;font-weight:850;margin:16px 0;}
+.fi-rate small {font-size:11px;color:#B8BEC8;letter-spacing:1px;}

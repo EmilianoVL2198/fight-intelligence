@@ -37,3 +37,24 @@ def section_label(number, title, detail):
         f'<strong>{escape(title)}</strong><span>{escape(detail)}</span></div>',
         unsafe_allow_html=True,
     )
+
+
+def fighter_card(row, corner="profile"):
+    """Render official summary values without changing their meaning."""
+    name = str(row['fighter_name']) if pd.notna(row['fighter_name']) else 'Unknown fighter'
+    initials = ''.join(word[0] for word in name.split()[:2]).upper()
+    record = ' – '.join(str(int(row[k])) for k in ('wins', 'losses', 'draws'))
+    rate = 'N/A' if pd.isna(row['win_pct']) else f"{row['win_pct']:.1f}%"
+    accent = 'blue' if corner == 'blue' else 'red'
+    st.markdown(
+        f'<div class="fi-fighter fi-{accent}">'
+        f'<div class="fi-kicker">{escape(corner.upper())} / ATHLETE INTELLIGENCE</div>'
+        f'<div class="fi-athlete"><div class="fi-monogram">{escape(initials)}</div>'
+        f'<div><div class="fi-athlete-name">{escape(name)}</div>'
+        f'<div class="fi-id">ID / {escape(str(row["fighter_id"]))}</div></div></div>'
+        f'<div class="fi-record">{record}</div><div class="fi-id">WINS / LOSSES / DRAWS</div>'
+        f'<div class="fi-rate">{rate} <small>WIN RATE</small></div>'
+        f'<div class="fi-id">{int(row["fights"])} FIGHTS · {int(row["no_contests"])} NC · '
+        f'{int(row["stats_fights"])} WITH STATS · {int(row["timed_stats_fights"])} TIMED</div></div>',
+        unsafe_allow_html=True,
+    )

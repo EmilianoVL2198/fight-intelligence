@@ -25,7 +25,6 @@ def render(provider):
     quality = provider.read("vw_data_quality").iloc[0]
     archive_hero(fights)
     section_label("01", "GLOBAL SNAPSHOT", "Unaffected by filters")
-    st.caption("Global snapshot — unaffected by filters")
     for col, label, key, accent in zip(
         st.columns(3),
         ("Total fights", "Catalog fighters", "Fights with stats"),
