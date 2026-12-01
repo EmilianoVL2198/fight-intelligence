@@ -74,3 +74,7 @@ htmlcov/
 # Bitácoras académicas generadas
 /Transformacion_de_Datos/Reportes/bitacora_transformed_master.csv
 /Transformacion_de_Datos/Reportes/bitacora_transformed_fighter.csv
+
+# Reportes académicos de calidad
+/Transformacion_de_Datos/Reportes/calidad_transformed_master.csv
+/Transformacion_de_Datos/Reportes/calidad_transformed_fighter.csv
