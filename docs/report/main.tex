@@ -1,0 +1,31 @@
+% Compilar con XeLaTeX en Overleaf tras aprobación conjunta.
+\documentclass[12pt,letterpaper]{article}
+\usepackage[spanish]{babel}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}\PackageWarningNoLine{report}{Times New Roman no disponible; fuente provisional}}
+\usepackage[margin=2.54cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{booktabs,tabularx,longtable}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+\setlength{\parindent}{1.25cm}
+\newcommand{\pendiente}[1]{\textbf{[Pendiente: #1]}}
+\newcommand{\figurapendiente}[2]{\begin{figure}[htbp]\centering\IfFileExists{figures/#1}{\includegraphics[width=.95\linewidth,height=.65\textheight,keepaspectratio]{figures/#1}}{\fbox{\parbox{.85\linewidth}{\centering\pendiente{incorporar figura #1}}}}\caption{#2}\end{figure}}
+\begin{document}
+\input{sections/00_portada}
+\tableofcontents
+\clearpage
+\input{sections/01_proposito}
+\input{sections/02_fuentes}
+\input{sections/03_arquitectura}
+\input{sections/04_pipeline}
+\input{sections/05_dashboard}
+\input{sections/06_validacion}
+\input{sections/07_conclusiones}
+\input{sections/08_referencias}
+\appendix
+\input{sections/09_anexos}
+\end{document}
