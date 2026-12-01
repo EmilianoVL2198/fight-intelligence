@@ -1,13 +1,13 @@
 \section{Fuentes de datos}
 \subsection{Identificación y metadatos}
-Se seleccionaron dos archivos CSV de la colección identificada en el repositorio como UFC Datasets 1994--2026, disponible en Kaggle \cite{dataset}. El equipo confirmó que estos archivos son distintos de los utilizados en las actividades 1, 2 y 3. La denominación de la colección y el año de su URL no coinciden literalmente; se debe verificar la versión y licencia antes de entregar.
+Se seleccionaron dos archivos CSV de la colección identificada en el repositorio como UFC Datasets 1994--2026, disponible en Kaggle \cite{dataset}. El equipo confirmó que estos archivos son distintos de los utilizados en las actividades 1, 2 y 3. La denominación de la colección y el año de su URL no coinciden literalmente; la versión y licencia no pudieron verificarse independientemente.
 
 \begin{table}[htbp]\centering
 \caption{Dimensiones originales de los conjuntos de datos.}
 \begin{tabular}{lrrl}\toprule
 \rowcolor{gray!15} Archivo & Filas & Columnas & Clave natural \\\midrule
-\texttt{master.csv} & 11441 & 93 & \texttt{fight\_id} \\
-\texttt{fighter.csv} & 4581 & 16 & \texttt{fighter\_id} \\\bottomrule
+\path{master.csv} & 11441 & 93 & \path{fight_id} \\
+\path{fighter.csv} & 4581 & 16 & \path{fighter_id} \\\bottomrule
 \end{tabular}
 \end{table}
 
@@ -15,5 +15,5 @@ MASTER contiene información a nivel de combate, incluidos participantes, result
 \subsection{Justificación de la selección}
 Los datos permiten distinguir resultados deportivos de indicadores técnicos, comparar perfiles y estudiar la cobertura de estadísticas. Su volumen y variedad justifican el uso de almacenamiento persistente, validaciones automatizadas y consultas analíticas. Los perfiles de carrera no necesariamente representan el estado del peleador en la fecha de cada combate, por lo que no se interpretan como mediciones históricas garantizadas.
 
-Los CSV se conservan sin modificaciones en \texttt{Ingesta\_de\_Datos/Datasets\_raw/}. Se registraron huellas SHA-256 para comprobar cambios respecto de las copias auditadas. Estas huellas no certifican por sí mismas la autenticidad de la fuente.
-\pendiente{verificar versión, licencia declarada CC0 y fecha de consulta de Kaggle.}
+Los CSV se conservan sin modificaciones en \path{Ingesta_de_Datos/Datasets_raw/}. Se registraron huellas SHA-256 para comprobar cambios respecto de las copias auditadas. Estas huellas no certifican por sí mismas la autenticidad de la fuente.
+El README declara CC0 para la fuente; esta declaración no constituye una verificación independiente de sus condiciones de redistribución.

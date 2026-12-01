@@ -1,5 +1,3 @@
-# Reporte modular
+# Reporte Fight Intelligence
 
-Abrir `main.tex` como documento principal en Overleaf, seleccionar XeLaTeX. Subir el contenido completo de esta carpeta, no solamente main.tex. No compilar hasta aprobación conjunta. Times New Roman debe estar disponible para el formato definitivo; TeX Gyre Termes es una alternativa provisional.
-
-Completar portada, verificar fuente Kaggle, sustituir `sections/resultados_finales.tex`, incorporar las seis capturas PNG con los nombres de `figures/README.md` y revisar conclusiones. Buscar `\pendiente` en las secciones antes de entregar.
+Compilar main.tex con XeLaTeX dos veces. Se exige Times New Roman instalada; no hay sustitución automática. Si Overleaf no dispone de ella, compilar en un equipo con la fuente original instalada. No se distribuyen archivos de fuentes. El PDF de vista previa local se compiló con Tinos únicamente para revisar la composición. Las diez capturas corresponden al paquete certificado.

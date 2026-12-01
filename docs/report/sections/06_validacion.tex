@@ -1,9 +1,9 @@
 \section{Calidad y reproducibilidad}
-Las pruebas se desarrollaron por etapas y se conservaron registros de ejecuciones históricas. El informe EXTRACTED registra 226 pruebas aprobadas. La integración TRANSFORMED del commit \texttt{477160f} registra 358 pruebas aprobadas tanto en macOS como en Linux Mint. Estos conteos corresponden a versiones diferentes y no deben sumarse.
+Las pruebas se desarrollaron por etapas y se conservaron registros de ejecuciones históricas. El informe EXTRACTED registra 226 pruebas aprobadas. La integración TRANSFORMED del commit \path{477160f} registra 358 pruebas aprobadas tanto en macOS como en Linux Mint. Estos conteos corresponden a versiones diferentes y no deben sumarse.
 
 La validación cruzada reconstruyó productos temporales y comparó su contenido lógico mediante serialización determinista y SHA-256. Se excluyó únicamente el hash de linaje local de esa comparación entre equipos debido a diferencias de finales de línea previamente identificadas. Los hashes lógicos coincidieron para ambos datasets; ello no implica igualdad binaria de los archivos Parquet. Las fuentes EXTRACTED permanecieron intactas.
 
-El notebook SERVING conserva resultados de publicación y conteos de las siete vistas. La evidencia de integración completa posterior, incluidas las 442 pruebas comunicadas por el equipo, todavía debe incorporarse y contrastarse con su commit y entorno. No se presentan como una ejecución verificada de este reporte.
+El notebook SERVING conserva resultados de publicación y conteos de las siete vistas. La certificación final se presenta separadamente de los resultados históricos.
 
 En el equipo Linux con procesador Intel de tercera generación se observó una instrucción ilegal al importar DuckDB 2.0.1. No se identificó la instrucción exacta. Por ello la ejecución local de SERVING requiere un entorno compatible; el modo DEMO no demuestra conectividad real con DuckDB.
 \subsection{Validación académica local A6}
@@ -17,6 +17,6 @@ Dashboard & 44 & 13.53 \\
 Total & 422 & 29.63 \\\bottomrule
 \end{tabular}
 \end{table}
-No hubo fallos ni omisiones en estas tres sesiones. Ruff aprobó once archivos académicos. Se comprobaron trece productos reproducibles y dieciocho huellas después de la regresión (trece productos y cinco originales). No se verificaron nuevamente los CSV ni RAW mediante hashes en A6. La evidencia se conserva en el ZIP de A1--A6, con 73 archivos de texto. El cierre documental se publicó en \texttt{772359c}.
-Se reservaron cinco módulos relacionados con SERVING y el proveedor DuckDB para un equipo compatible. La ejecución previa de portabilidad de Emiliano registró 446 pruebas en 13.16 segundos; 466 es una expectativa condicionada, no una medición. Los resultados de diferentes versiones no se suman.
+No hubo fallos ni omisiones en estas tres sesiones. Ruff aprobó once archivos académicos. Se comprobaron trece productos reproducibles y dieciocho huellas después de la regresión (trece productos y cinco originales). No se verificaron nuevamente los CSV ni RAW mediante hashes en A6. La evidencia se conserva en el ZIP de A1--A6, con 73 archivos de texto. El cierre documental se publicó en \path{772359c}.
+Se reservaron cinco módulos relacionados con SERVING y el proveedor DuckDB para un equipo compatible. La ejecución previa de portabilidad de Emiliano registró 446 pruebas en 13.16 segundos; La expectativa anterior de 466 se confirmó posteriormente en la certificación final. Los resultados de diferentes versiones no se suman.
 \input{sections/resultados_finales}

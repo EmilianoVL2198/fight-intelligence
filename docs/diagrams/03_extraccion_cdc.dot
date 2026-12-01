@@ -1,7 +1,7 @@
 digraph G {
 graph [rankdir=TB,bgcolor="white",pad=.15,nodesep=.22,ranksep=.28];
-node [shape=box,style="rounded,filled",fillcolor="#eef2f6",fontname="DejaVu Sans",fontsize=10];
-edge [fontname="DejaVu Sans",fontsize=9,color="#475569"];
+node [shape=box,style="solid",color="black",fontname="Times New Roman",fontsize=10];
+edge [fontname="Times New Roman",fontsize=9,color="black"];
 A [label="RAW: lectura de ambos datasets y metadatos"];
 B [label="BEGIN IMMEDIATE en EXTRACTED"];
 A -> B [label=""];

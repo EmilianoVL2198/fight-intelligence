@@ -1,23 +1,32 @@
-% Compilar con XeLaTeX en Overleaf tras aprobación conjunta.
+% Borrador compilable para revisión conjunta.
 \documentclass[12pt,letterpaper]{article}
 \usepackage[spanish]{babel}
 \usepackage{fontspec}
-\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}\PackageWarningNoLine{report}{Times New Roman no disponible; fuente provisional}}
-\usepackage[margin=2.54cm]{geometry}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\PackageError{report}{Times New Roman no disponible}{Instale la fuente original antes de compilar.}}
+\usepackage[left=2.54cm,right=2.54cm,top=2.54cm,bottom=2.54cm]{geometry}
 \usepackage{setspace}
 \onehalfspacing
-\usepackage{graphicx}
+\usepackage{graphicx}\usepackage{fancyhdr}\usepackage{float}\usepackage{caption}
 \usepackage[table]{xcolor}
 \usepackage{booktabs,tabularx,longtable}
+\usepackage{titlesec}
+\titleformat{\section}{\Large\bfseries}{\thesection.}{1em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{1em}{}
+\titlespacing*{\section}{0pt}{2.2ex}{1.4ex}
+\titlespacing*{\subsection}{0pt}{1.8ex}{1ex}
 \usepackage{hyperref}
+\setlength{\emergencystretch}{3em}
 \hypersetup{hidelinks}
 \setlength{\parindent}{1.25cm}
 \newcommand{\pendiente}[1]{\textbf{[Pendiente: #1]}}
 \newcommand{\figurapendiente}[2]{\begin{figure}[htbp]\centering\IfFileExists{figures/#1}{\includegraphics[width=.95\linewidth,height=.65\textheight,keepaspectratio]{figures/#1}}{\fbox{\parbox{.85\linewidth}{\centering\pendiente{incorporar figura #1}}}}\caption{#2}\end{figure}}
+\pagestyle{fancy}
+\fancyhf{}\fancyhead[L]{\small Ingeniería de Datos}\fancyhead[R]{\small Fight Intelligence}\fancyfoot[C]{\thepage}\setlength{\headheight}{16pt}
+\captionsetup{font=small}
+\setlength{\parindent}{0.5cm}
+\setlength{\headsep}{12pt}
 \begin{document}
 \input{sections/00_portada}
-\tableofcontents
-\clearpage
 \input{sections/01_proposito}
 \input{sections/02_fuentes}
 \input{sections/03_arquitectura}

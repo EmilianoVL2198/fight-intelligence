@@ -1,14 +1,14 @@
 \section{Desarrollo del pipeline}
 \subsection{RAW: ingesta}
-La ingesta persiste los archivos originales en las tablas \texttt{raw\_master} y \texttt{raw\_fighter}. La auditoría de solo lectura comprueba dimensiones, columnas obligatorias, claves naturales, duplicados, faltantes, integridad referencial y coherencia entre participantes, ganador y resultado. No se eliminan ni imputan registros durante esta auditoría.
+La ingesta persiste los archivos originales en las tablas \path{raw_master} y \path{raw_fighter}. La auditoría de solo lectura comprueba dimensiones, columnas obligatorias, claves naturales, duplicados, faltantes, integridad referencial y coherencia entre participantes, ganador y resultado. No se eliminan ni imputan registros durante esta auditoría.
 
-El informe de calidad RAW registra cero claves naturales vacías, nulas o duplicadas y cero filas duplicadas en ambos archivos. La separación entre auditoría y transformación permite detectar problemas antes de alterar la representación de los datos. El notebook \texttt{INGESTA.ipynb} y \texttt{AUDITORIA\_RAW.ipynb} documentan esta etapa.
+El informe de calidad RAW registra cero claves naturales vacías, nulas o duplicadas y cero filas duplicadas en ambos archivos. La separación entre auditoría y transformación permite detectar problemas antes de alterar la representación de los datos. El notebook \path{INGESTA.ipynb} y \path{AUDITORIA_RAW.ipynb} documentan esta etapa.
 \subsection{EXTRACTED: extracción y CDC}
 \figurapendiente{03_extraccion_cdc.pdf}{Extracción y control de cambios.}
-La extracción utiliza claves naturales y huellas por registro para comparar el estado RAW con los snapshots anteriores. El motor CDC distingue INSERT, UPDATE, DELETE y UNCHANGED. Las tablas \texttt{extracted\_master} y \texttt{extracted\_fighter} conservan el estado vigente; \texttt{cdc\_changes} registra cambios y \texttt{extraction\_metadata} registra ejecuciones. Las operaciones se coordinan dentro de una transacción para revertir cambios ante fallos controlados.
+La extracción utiliza claves naturales y huellas por registro para comparar el estado RAW con los snapshots anteriores. El motor CDC distingue INSERT, UPDATE, DELETE y UNCHANGED. Las tablas \path{extracted_master} y \path{extracted_fighter} conservan el estado vigente; \path{cdc_changes} registra cambios y \path{extraction_metadata} registra ejecuciones. Las operaciones se coordinan dentro de una transacción para revertir cambios ante fallos controlados.
 
 \begin{table}[htbp]\centering
-\caption{Reconciliación histórica de la primera extracción.}
+\caption{Reconciliación de la primera extracción certificada.}
 \begin{tabular}{lrrr}\toprule
 \rowcolor{gray!15} Dataset & RAW & EXTRACTED & INSERT \\\midrule
 MASTER & 11441 & 11441 & 11441 \\
@@ -17,11 +17,11 @@ Total & 16022 & 16022 & 16022 \\\bottomrule
 \end{tabular}
 \end{table}
 
-La segunda ejecución sobre las mismas entradas registró 16022 UNCHANGED, mantuvo los snapshots y el historial, y añadió metadatos de ejecución. Los experimentos sintéticos también comprobaron cambios incrementales y rollback. Estos resultados corresponden al informe de integración EXTRACTED, no a una ejecución nueva para este reporte.
-La exportación académica A1 genera \texttt{cdc\_master.json}, \texttt{cdc\_fighter.json} y \texttt{extraccion\_log.jsonl} a partir del historial persistido. En la ejecución local se obtuvieron 11441 y 4581 cambios, respectivamente, y dos registros de metadatos. Estos corresponden a la base local de A1, distinta de la demostración histórica de idempotencia. Las huellas de EXTRACTED permanecieron intactas.
+La segunda ejecución sobre las mismas entradas registró 16022 UNCHANGED, mantuvo los snapshots y el historial, y añadió metadatos de ejecución. Los experimentos sintéticos también comprobaron cambios incrementales y rollback. La certificación final reproduce la conciliación: el log contiene dos registros de extracción inicial, uno por dataset y dos ejecuciones posteriores sin cambios (cuatro registros de metadatos en total).
+La exportación académica A1 genera \path{cdc_master.json}, \path{cdc_fighter.json} y \path{extraccion_log.jsonl} a partir del historial persistido. En la ejecución local A1 se obtuvieron 11441 y 4581 cambios, respectivamente, y dos registros de metadatos. La entrega certificada conserva los mismos 16022 cambios efectivos y cuatro registros de metadatos, incluidos los dos de idempotencia. Las huellas de EXTRACTED permanecieron intactas.
 \subsection{TRANSFORMED: transformación}
 \figurapendiente{04_transformacion.pdf}{Transformación y publicación.}
-La transformación lee exclusivamente los snapshots EXTRACTED y conserva las claves naturales y \texttt{row\_hash}. Se normalizan finales de línea en textos que no son identificadores y se representan campos vacíos como nulos. Se aplican tipos explícitos y validaciones de fechas, números y booleanos. No se imputan valores ni se descartan filas.
+La transformación lee exclusivamente los snapshots EXTRACTED y conserva las claves naturales y \path{row_hash}. Se normalizan finales de línea en textos que no son identificadores y se representan campos vacíos como nulos. Se aplican tipos explícitos y validaciones de fechas, números y booleanos. No se imputan valores ni se descartan filas.
 
 \begin{longtable}{p{.34\linewidth}p{.56\linewidth}}
 \rowcolor{gray!15} Decisión & Justificación \\\hline
@@ -34,7 +34,7 @@ Parquet y manifiesto & Verificar esquema, conteos y huellas de los productos pub
 \end{longtable}
 
 \begin{table}[htbp]\centering
-\caption{Comparación estructural histórica antes y después de transformar.}
+\caption{Comparación estructural certificada antes y después de transformar.}
 \begin{tabular}{lrrr}\toprule
 \rowcolor{gray!15} Dataset & Filas conservadas & Columnas antes & Columnas después \\\midrule
 MASTER & 11441 & 94 & 107 \\
@@ -46,7 +46,7 @@ Las columnas de entrada incluyen el hash añadido por EXTRACTED. La validación 
 La publicación realiza una escritura temporal y una lectura de comprobación antes de sustituir los productos, con el manifiesto al final. Se contempla recuperación ante fallos controlados, sin afirmar atomicidad multiarchivo ante cualquier interrupción o concurrencia.
 Las exportaciones A2--A4 generan dos archivos de linaje JSON, un log JSONL de la publicación, dos bitácoras CSV (10 reglas MASTER y 6 FIGHTER) y dos reportes de calidad (25 y 21 indicadores). El log de transformación describe la publicación vigente, no un historial acumulado. Los productos se escriben individualmente y no se garantiza atomicidad del conjunto.
 \begin{table}[htbp]\centering
-\caption{Calidad medida antes y después de transformar (A4).}
+\caption{Calidad antes y después: valores confirmados en la entrega certificada.}
 \begin{tabular}{lrrrr}\toprule
 \rowcolor{gray!15} & \multicolumn{2}{c}{MASTER} & \multicolumn{2}{c}{FIGHTER} \\
 \rowcolor{gray!15} Indicador & Antes & Después & Antes & Después \\\midrule
@@ -57,23 +57,23 @@ Claves inválidas & 0 & 0 & 0 & 0 \\
 Filas duplicadas & 0 & 0 & 0 & 0 \\\bottomrule
 \end{tabular}
 \end{table}
-La completitud considera nulos y blancos. Las nuevas columnas cambian el denominador; la igualdad de completitud compartida no demuestra igualdad individual de valores. Se verificaron las 16022 referencias de linaje por clave natural. A5 genera copias con los nombres \texttt{transformed\_master.parquet} y \texttt{transformed\_fighter.parquet}, verificadas por SHA-256.
+La completitud considera nulos y blancos. Las nuevas columnas cambian el denominador; la igualdad de completitud compartida no demuestra igualdad individual de valores. Se verificaron las 16022 referencias de linaje por clave natural. A5 genera copias con los nombres \path{transformed_master.parquet} y \path{transformed_fighter.parquet}, verificadas por SHA-256.
 \subsection{SERVING: modelo dimensional}
 \figurapendiente{02_modelo_dimensional.pdf}{Modelo dimensional y relaciones.}
 \figurapendiente{06_publicacion_serving.pdf}{Construcción y publicación de SERVING.}
-El modelo integra cuatro dimensiones y dos tablas de hechos. La granularidad de \texttt{fact\_fight} es un combate; la de \texttt{fact\_fighter\_performance} es una participación por combate. Esta segunda tabla tiene una clave primaria compuesta por combate y peleador, y referencias al combate, participante y oponente. El hecho de combate referencia evento, fecha, categoría y participantes; el ganador puede ser nulo según el resultado.
+El modelo integra cuatro dimensiones y dos tablas de hechos. La granularidad de \path{fact_fight} es un combate; la de \path{fact_fighter_performance} es una participación por combate. Esta segunda tabla tiene una clave primaria compuesta por combate y peleador, y referencias al combate, participante y oponente. El hecho de combate referencia evento, fecha, categoría y participantes; el ganador puede ser nulo según el resultado.
 
 \begin{table}[htbp]\centering
-\caption{Conteos observados en el notebook SERVING.}
+\caption{Conteos certificados de SERVING.}
 \begin{tabular}{lr}\toprule
 \rowcolor{gray!15} Tabla & Filas \\\midrule
-\texttt{dim\_date} & 1214 \\
-\texttt{dim\_event} & 1259 \\
-\texttt{dim\_weight\_class} & 154 \\
-\texttt{dim\_fighter} & 4581 \\
-\texttt{fact\_fight} & 11441 \\
-\texttt{fact\_fighter\_performance} & 22882 \\
-\texttt{serving\_metadata} & 2 \\\bottomrule
+\path{dim_date} & 1214 \\
+\path{dim_event} & 1259 \\
+\path{dim_weight_class} & 154 \\
+\path{dim_fighter} & 4581 \\
+\path{fact_fight} & 11441 \\
+\path{fact_fighter_performance} & 22882 \\
+\path{serving_metadata} & 2 \\\bottomrule
 \end{tabular}
 \end{table}
 
@@ -81,5 +81,5 @@ Se preservan los 11441 combates y los 4581 perfiles. Las 22882 participaciones c
 
 Las siete vistas oficiales centralizan consultas de combates, participaciones, resúmenes por peleador y categoría, eventos y calidad. Las tasas se calculan con denominadores explícitos: el porcentaje de victoria excluye los no contest y las métricas temporales requieren estadísticas disponibles y duración positiva. Los denominadores cero producen nulos. Las categorías originales se preservan, incluso cuando su clasificación no está resuelta.
 
-La salida histórica de \texttt{SERVING.ipynb} registra 134 comparaciones, publicación exitosa y fuentes intactas, con un tiempo de 4.439 segundos en esa ejecución. No constituye una medición comparativa de rendimiento.
-A5 genera \texttt{MODELADO.ipynb} como copia idéntica de \texttt{SERVING.ipynb}; no constituye una nueva ejecución. Debe regenerarse después de ejecutar el notebook definitivo. \pendiente{validación final de integridad referencial y aprobación de la nomenclatura.}
+La salida histórica de \path{SERVING.ipynb} registra 134 comparaciones, publicación exitosa y fuentes intactas, con un tiempo de 4.439 segundos en esa ejecución. No constituye una medición comparativa de rendimiento.
+A5 genera \path{MODELADO.ipynb} como copia idéntica de \path{SERVING.ipynb}; no constituye una nueva ejecución. La copia final coincide byte a byte con el notebook SERVING ejecutado. La auditoría certificada confirma cero huérfanos en las diez relaciones y cero duplicados o nulos en las siete claves primarias. La aceptación de la nomenclatura queda sujeta a revisión conjunta.
